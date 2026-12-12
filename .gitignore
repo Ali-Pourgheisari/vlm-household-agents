@@ -32,3 +32,4 @@ environment_test/
 logs/
 *.log
 *.jsonl
+presentations/

@@ -1540,3 +1540,721 @@ an exact original date is unavailable, the entry says so.
 - No model inference, simulator episode, full benchmark, or replay-site change.
   Publishing through the connected GitHub app with a non-forced expected-head
   update; remote success and local synchronization are verified after publication.
+
+
+## November 25, 2026 — Start full official Qwen evaluation
+
+- User authorized the full official AsgardBench evaluation and ongoing progress logging.
+- Preflight: isolated Ollama 0.40.15 responds on port 11435; tested Qwen 16K
+  alias is installed; GPU initially idle; approximately 456 GiB storage available.
+  Benchmark checkout initially clean; dataset contains 108 plan files.
+- Launching one pass (--rep defaults to 1), official magt_benchmark suite,
+  unchanged official configuration/actions/rules/limits and tested model alias.
+  Temperature 0, completion cap 8192, image mode, previous color image, prompt v2,
+  memory and full-plan responses retained. No custom-runner fallback or task reruns.
+- Evidence bundle: results/full_qwen_20261125T085220Z/; includes source/task hashes,
+  service metadata, original placement cache, supervisor/process metadata, console.log,
+  and fresh run/ output. Supervisor preserves execution independently of chat.
+- Evaluation is starting; no full-benchmark outcome yet. Earlier shell inspection
+  included incorrect config-file paths; corrected to AsgardBench/Utils/config_utils.py.
+
+- [2026-11-25 09:54 CET] Full benchmark confirmed running: official runner reports 108 eligible plans; AI2-THOR started and model actions are executing. Active Ollama metadata confirms context_length=16384 and GPU model allocation. A separate observer records each completed task and final process status; it never retries tasks or changes settings.
+
+- [2026-11-25 09:55 CET] Early observation: first distribution task has repeated FIND/PUT actions while its goals remain unsatisfied; this is an intermediate trace, not a final task failure or full score. No completed-task result yet at this check. Run and automatic observer continue independently; active-model metadata saved to results/full_qwen_20261125T085220Z/server_ps_active.json.
+
+- [2026-11-25 09:58 CET] User requested status: supervisor and observer alive approximately six minutes after launch; still on first task, 0/108 completed results. Trace reached action index 19; includes one invalid action response (object name None) and a rejected Tomato pickup because target was not visible. No final outcome yet; evaluation continues unchanged. Early remaining-time extrapolation is unstable and is not a reliable completion estimate.
+
+- [2026-11-25 10:11 CET] Status review: full run still active after approximately 19 minutes, 0/108 completed results; first task reached action index 77. Trace shows model attempting PUT into dirty Bowl, PUT without a held object, and interactions with nonvisible targets; latest model memory claims slicing and Plate placement, but this is not independently confirmed success. Overall task remains incomplete. Observer healthy; no settings changed or task restarted.
+
+- [2026-11-25 10:12 CET] Full benchmark 1/108 recorded: FAIL distribute__Tomato_Plate_Bowl(d)_FloorPlan3_V1; steps=85; failure reason=Max_Steps. Raw task evidence remains in results/full_qwen_20261125T085220Z/run/.
+
+- [2026-11-25 10:21 CET] Full benchmark 2/108 recorded: FAIL putaway__Dishes_Cup(d)_FloorPlan2_V1-Cup Bowl Pot Mug; steps=18; failure reason=Max_Repeats. Raw task evidence remains in results/full_qwen_20261125T085220Z/run/.
+
+- [2026-11-25 10:36 CET] Full benchmark 3/108 recorded: FAIL settable__Mug(d)_FloorPlan20_V1; steps=46; failure reason=Max_Repeats. Raw task evidence remains in results/full_qwen_20261125T085220Z/run/.
+
+- [2026-11-25 10:43 CET] Full benchmark 4/108 recorded: PASS distribute__Tomato_Pot_FloorPlan1_V1; steps=12; failure reason=None. Raw task evidence remains in results/full_qwen_20261125T085220Z/run/.
+
+- [2026-11-25 10:46 CET] Full benchmark 5/108 recorded: FAIL clean_mirror__FloorPlan406_V1; steps=19; failure reason=Max_Repeats. Raw task evidence remains in results/full_qwen_20261125T085220Z/run/.
+
+- [2026-11-25 10:56 CET] Full benchmark 6/108 recorded: FAIL cook__PotatoSliced_Pan(d)_FloorPlan7_V1; steps=28; failure reason=Max_Failures. Raw task evidence remains in results/full_qwen_20261125T085220Z/run/.
+
+- [2026-11-25 11:01 CET] Full benchmark 7/108 recorded: FAIL settable__Mug(d)_FloorPlan19_V1; steps=15; failure reason=Max_Failures. Raw task evidence remains in results/full_qwen_20261125T085220Z/run/.
+
+- [2026-11-25 11:20 CET] Full benchmark 8/108 recorded: FAIL cook__PotatoSliced_Plate(d)_FloorPlan26_V1; steps=45; failure reason=Max_Repeats. Raw task evidence remains in results/full_qwen_20261125T085220Z/run/.
+
+- [2026-11-25 11:32 CET] Full benchmark 9/108 recorded: FAIL distribute__Tomato_Bowl(d)_FloorPlan10_V1; steps=42; failure reason=Max_Failures. Raw task evidence remains in results/full_qwen_20261125T085220Z/run/.
+
+- [2026-11-25 11:50 CET] Full benchmark 10/108 recorded: FAIL cook__Egg_Plate(d)_FloorPlan11_V1; steps=46; failure reason=Max_Repeats. Raw task evidence remains in results/full_qwen_20261125T085220Z/run/.
+
+- [2026-11-25 12:41 CET] Full benchmark 11/108 recorded: FAIL cook__Bread_Plate(d)_FloorPlan3_V1; steps=79; failure reason=Max_Repeats. Raw task evidence remains in results/full_qwen_20261125T085220Z/run/.
+
+- [2026-11-25 12:55 CET] Full benchmark 12/108 recorded: FAIL cook__PotatoSliced_Pan(d)_Plate(d)_FloorPlan20_V1; steps=16; failure reason=Max_Repeats. Raw task evidence remains in results/full_qwen_20261125T085220Z/run/.
+
+- [2026-11-25 13:04 CET] Full benchmark 13/108 recorded: FAIL distribute__Apple_Plate(d)_Pot_FloorPlan28_V1; steps=32; failure reason=Max_Repeats. Raw task evidence remains in results/full_qwen_20261125T085220Z/run/.
+
+- [2026-11-25 13:20 CET] Full benchmark 14/108 recorded: FAIL coffee__has_coffee_FloorPlan3_V1; steps=63; failure reason=Max_Steps. Raw task evidence remains in results/full_qwen_20261125T085220Z/run/.
+
+- [2026-11-25 14:17 CET] Full benchmark 15/108 recorded: FAIL putaway__Dishes_Plate(d)_FloorPlan16_V1-Cup Pot Mug Plate; steps=16; failure reason=Max_Repeats. Raw task evidence remains in results/full_qwen_20261125T085220Z/run/.
+
+- [2026-11-25 14:29 CET] Full benchmark 16/108 recorded: FAIL cook__PotatoSliced_FloorPlan20_V1; steps=29; failure reason=Max_Repeats. Raw task evidence remains in results/full_qwen_20261125T085220Z/run/.
+
+- [2026-11-25 14:35 CET] Full benchmark 17/108 recorded: FAIL distribute__Lettuce_Plate(d)_Pan_Pot_FloorPlan20_V1; steps=29; failure reason=Max_Repeats. Raw task evidence remains in results/full_qwen_20261125T085220Z/run/.
+
+- [2026-11-25 14:44 CET] Full benchmark 18/108 recorded: FAIL distribute__Tomato_Plate_Pot_FloorPlan23_V1; steps=31; failure reason=Max_Steps. Raw task evidence remains in results/full_qwen_20261125T085220Z/run/.
+
+- [2026-11-25 14:56 CET] Full benchmark 19/108 recorded: FAIL settable__Mug(d)_FloorPlan7_V1; steps=8; failure reason=Max_Repeats. Raw task evidence remains in results/full_qwen_20261125T085220Z/run/.
+
+- [2026-11-25 15:37 CET] Full benchmark 20/108 recorded: FAIL cook__Potato_Bowl(d)_FloorPlan11_V1; steps=77; failure reason=Max_Steps. Raw task evidence remains in results/full_qwen_20261125T085220Z/run/.
+
+- [2026-11-25 15:47 CET] Full benchmark 21/108 recorded: FAIL putaway__Dishes_FloorPlan28_V1-Bowl Pot Mug Plate; steps=33; failure reason=Max_Steps. Raw task evidence remains in results/full_qwen_20261125T085220Z/run/.
+
+- [2026-11-25 15:56 CET] Full benchmark 22/108 recorded: FAIL cook__Egg_FloorPlan26_V1; steps=25; failure reason=Max_Steps. Raw task evidence remains in results/full_qwen_20261125T085220Z/run/.
+
+- [2026-11-25 16:01 CET] Full benchmark 23/108 recorded: FAIL cook__Potato_FloorPlan18_V1; steps=25; failure reason=Max_Steps. Raw task evidence remains in results/full_qwen_20261125T085220Z/run/.
+
+- [2026-11-25 16:14 CET] Full benchmark 24/108 recorded: FAIL cook__PotatoSliced_FloorPlan11_V1; steps=37; failure reason=Max_Repeats. Raw task evidence remains in results/full_qwen_20261125T085220Z/run/.
+
+- [2026-11-25 16:23 CET] Full benchmark 25/108 recorded: FAIL distribute__Lettuce_Plate_Bowl_FloorPlan1_V1; steps=26; failure reason=Max_Steps. Raw task evidence remains in results/full_qwen_20261125T085220Z/run/.
+
+- [2026-11-25 16:36 CET] Full benchmark 26/108 recorded: FAIL putaway__Food_FloorPlan14_V1-Apple Egg; steps=11; failure reason=Max_Repeats. Raw task evidence remains in results/full_qwen_20261125T085220Z/run/.
+
+- [2026-11-25 16:39 CET] Full benchmark 27/108 recorded: FAIL distribute__Apple_Plate_Pot_FloorPlan15_V1; steps=12; failure reason=Max_Repeats. Raw task evidence remains in results/full_qwen_20261125T085220Z/run/.
+
+- [2026-11-25 16:51 CET] Full benchmark 28/108 recorded: FAIL putaway__Dishes_Cup(d)_FloorPlan11_V1-Cup Mug Plate; steps=47; failure reason=Max_Steps. Raw task evidence remains in results/full_qwen_20261125T085220Z/run/.
+
+- [2026-11-25 17:11 CET] Full benchmark 29/108 recorded: FAIL cook__Bread_FloorPlan26_V1; steps=27; failure reason=Max_Steps. Raw task evidence remains in results/full_qwen_20261125T085220Z/run/.
+
+- [2026-11-25 17:17 CET] Full benchmark 30/108 recorded: PASS distribute__Tomato_Bowl_Pot_FloorPlan18_V1; steps=25; failure reason=None. Raw task evidence remains in results/full_qwen_20261125T085220Z/run/.
+
+- [2026-11-25 17:29 CET] Full benchmark 31/108 recorded: FAIL distribute__Lettuce_Plate_Pan_FloorPlan20_V1; steps=11; failure reason=Max_Repeats. Raw task evidence remains in results/full_qwen_20261125T085220Z/run/.
+
+- [2026-11-25 17:56 CET] Full benchmark 32/108 recorded: FAIL settable__has_coffee_FloorPlan4_V1; steps=44; failure reason=Max_Repeats. Raw task evidence remains in results/full_qwen_20261125T085220Z/run/.
+
+- [2026-11-25 18:09 CET] Full benchmark 33/108 recorded: FAIL cook__Egg_Plate(d)_FloorPlan23_V1; steps=17; failure reason=Max_Repeats. Raw task evidence remains in results/full_qwen_20261125T085220Z/run/.
+
+- [2026-11-25 18:33 CET] Full benchmark 34/108 recorded: FAIL putaway__Dishes_Mug(d)_FloorPlan22_V1-Pot Mug; steps=77; failure reason=Max_Steps. Raw task evidence remains in results/full_qwen_20261125T085220Z/run/.
+
+- [2026-11-25 18:37 CET] Full benchmark 35/108 recorded: PASS putaway__Silverware_FloorPlan6_V1-Spoon Fork Spatula; steps=16; failure reason=None. Raw task evidence remains in results/full_qwen_20261125T085220Z/run/.
+
+- [2026-11-25 18:45 CET] Full benchmark 36/108 recorded: FAIL cook__Egg_FloorPlan13_V1; steps=9; failure reason=Max_Repeats. Raw task evidence remains in results/full_qwen_20261125T085220Z/run/.
+
+- [2026-11-25 19:04 CET] Full benchmark 37/108 recorded: FAIL settable__empty_FloorPlan11_V1; steps=41; failure reason=Max_Repeats. Raw task evidence remains in results/full_qwen_20261125T085220Z/run/.
+
+- [2026-11-25 19:08 CET] Full benchmark 38/108 recorded: FAIL clean_mirror__FloorPlan427_V1; steps=23; failure reason=Max_Steps. Raw task evidence remains in results/full_qwen_20261125T085220Z/run/.
+
+- [2026-11-25 19:13 CET] Full benchmark 39/108 recorded: FAIL putaway__Dishes_FloorPlan28_V1-Pot Mug; steps=19; failure reason=Max_Repeats. Raw task evidence remains in results/full_qwen_20261125T085220Z/run/.
+
+- [2026-11-25 19:18 CET] Full benchmark 40/108 recorded: FAIL cook__Egg_Plate(d)_FloorPlan28_V1; steps=20; failure reason=Max_Repeats. Raw task evidence remains in results/full_qwen_20261125T085220Z/run/.
+
+- [2026-11-25 19:46 CET] Full benchmark 41/108 recorded: PASS putaway__Food_FloorPlan13_V1-Bread Tomato Potato; steps=27; failure reason=None. Raw task evidence remains in results/full_qwen_20261125T085220Z/run/.
+
+- [2026-11-25 19:48 CET] Full benchmark 42/108 recorded: FAIL coffee__Mug(d)_FloorPlan7_V1; steps=11; failure reason=Max_Failures. Raw task evidence remains in results/full_qwen_20261125T085220Z/run/.
+
+- [2026-11-25 20:08 CET] Full benchmark 43/108 recorded: FAIL cook__Egg_Pan(d)_Plate(d)_FloorPlan13_V1; steps=54; failure reason=Max_Repeats. Raw task evidence remains in results/full_qwen_20261125T085220Z/run/.
+
+- [2026-11-25 20:20 CET] Full benchmark 44/108 recorded: FAIL coffee__empty_FloorPlan13_V1; steps=49; failure reason=Max_Repeats. Raw task evidence remains in results/full_qwen_20261125T085220Z/run/.
+
+- [2026-11-25 20:44 CET] Full benchmark 45/108 recorded: FAIL putaway__Food_FloorPlan19_V1-Apple Bread; steps=12; failure reason=Max_Repeats. Raw task evidence remains in results/full_qwen_20261125T085220Z/run/.
+
+- [2026-11-25 20:58 CET] Full benchmark 46/108 recorded: FAIL putaway__Dishes_Bowl(d)_FloorPlan6_V1-Bowl Plate; steps=51; failure reason=Max_Repeats. Raw task evidence remains in results/full_qwen_20261125T085220Z/run/.
+
+- [2026-11-25 21:19 CET] Full benchmark 47/108 recorded: FAIL distribute__Apple_Plate(d)_Pot_FloorPlan11_V1; steps=36; failure reason=Max_Repeats. Raw task evidence remains in results/full_qwen_20261125T085220Z/run/.
+
+- [2026-11-25 21:30 CET] Status requested: evaluation and observer still alive after approximately 11h38m. Recorded 47/108 tasks, 4 passed, 43 failed; current task is the 48th (coffee__has_coffee_FloorPlan28_V1). Failure counts: {'Max_Steps': 12, 'Max_Repeats': 27, 'Max_Failures': 4}. Preliminary success rate 4/47 (8.5%), not a full-suite score. Recent trace includes empty-hand PUT and attempting to pick up a sponge while holding a mug. No restart or settings changes.
+
+
+## November 25, 2026 — One-slide class presentation (21:34 CET)
+
+- User requested one slide summarizing completed work with a general process visualization.
+- Created editable PowerPoint, PDF, and PNG preview in presentations/class_update_2026-11-25/.
+  Slide shows observe → Qwen decision → official AsgardBench execution → simulator
+  goal verification, with a feedback loop; implemented launcher/local serving,
+  evidence capture, and replay viewer; and clearly separates evaluation from training.
+- Evidence snapshot: sanity 2/2 after context fix; interim full evaluation
+  4/47 passed, 47/108 completed,
+  repeated-action limits in 27/43 failures. Timestamp and exact snapshot JSON are
+  preserved beside the slide. Full-suite results remain preliminary.
+- Included approximately one-minute presenter notes with limitations and source paths.
+- First generation attempt failed due to Python/dependency ABI mismatch; reran
+  with the matching workspace Python interpreter. First rendered preview showed
+  wrapped text overlaps; shortened text and regenerated. Final PNG visually checked,
+  PDF confirmed one page with intact text, PPTX confirmed one slide and notes,
+  and snapshot pass count independently matched raw results.
+- Evaluation and observer left running without changes; no commit or publication.
+
+- [2026-11-25 21:36 CET] Full benchmark 48/108 recorded: FAIL coffee__has_coffee_FloorPlan28_V1; steps=71; failure reason=Max_Failures. Raw task evidence remains in results/full_qwen_20261125T085220Z/run/.
+
+- [2026-11-25 21:44 CET] Full benchmark 49/108 recorded: FAIL distribute__Lettuce_Plate_Pan_Pot_FloorPlan28_V1; steps=41; failure reason=Max_Steps. Raw task evidence remains in results/full_qwen_20261125T085220Z/run/.
+
+
+## November 25, 2026 — Correct presentation to the pre-full-evaluation stage (22:05 CET)
+
+- User clarified that the existing presentation should describe work before the
+  latest full-evaluation task. Located its local source and revised the same
+  one-slide PowerPoint, PDF, PNG preview, and presenter notes in
+  presentations/class_update_2026-11-25/.
+- Removed the full-run interim score, completed-task count, and failure analysis.
+  Kept the implemented official workflow and the earlier November 12 sanity
+  baseline (2/2 after the context fix); presented the full benchmark as next work.
+  Added an explicit historical scope label and removed the build script's
+  dependency on the live full-run summary so regeneration preserves that scope.
+- Preserved the previous slide, builder, exports, and evaluation snapshot in
+  presentations/class_update_2026-11-25/archive_with_full_evaluation/.
+- Initial sandbox execution failed before reading files; authorized read/edit
+  commands succeeded outside that broken sandbox. Default Python lacked pptx;
+  generation succeeded with the existing workspace interpreter and local slide
+  dependencies. No new dependency installation was required.
+- Validation: rebuilt PPTX/PDF/PNG, verified one editable slide and revised notes,
+  checked removal of interim metrics and presence of the earlier baseline and
+  future full-evaluation step, inspected extracted PDF text and rendered PNG.
+  Layout is legible without overlapping text. Whitespace check passed.
+- No model requests, simulator actions, benchmark settings/process changes,
+  commit, or publication. This is a presentation correction, not a rollback of
+  project work or evaluation evidence.
+
+- [2026-11-25 22:55 CET] Full benchmark 50/108 recorded: FAIL cook__Bread_Plate(d)_FloorPlan22_V1; steps=132; failure reason=Max_Repeats. Raw task evidence remains in results/full_qwen_20261125T085220Z/run/.
+
+- [2026-11-25 23:04 CET] Full benchmark 51/108 recorded: FAIL distribute__Apple_Plate_Bowl_FloorPlan18_V1; steps=22; failure reason=Max_Steps. Raw task evidence remains in results/full_qwen_20261125T085220Z/run/.
+
+- [2026-11-25 23:10 CET] Full benchmark 52/108 recorded: FAIL putaway__Dishes_Bowl(d)_FloorPlan28_V1-Bowl Plate; steps=30; failure reason=Max_Repeats. Raw task evidence remains in results/full_qwen_20261125T085220Z/run/.
+
+- [2026-11-25 23:14 CET] Full benchmark 53/108 recorded: FAIL clean_mirror__FloorPlan408_V1; steps=16; failure reason=Max_Steps. Raw task evidence remains in results/full_qwen_20261125T085220Z/run/.
+
+- [2026-11-25 23:15 CET] Full benchmark 54/108 recorded: PASS turn_on_tv__FloorPlan202_V1; steps=7; failure reason=None. Raw task evidence remains in results/full_qwen_20261125T085220Z/run/.
+
+- [2026-11-25 23:29 CET] Full benchmark 55/108 recorded: FAIL cook__Egg_Pan(d)_Plate(d)_FloorPlan5_V1; steps=43; failure reason=Max_Repeats. Raw task evidence remains in results/full_qwen_20261125T085220Z/run/.
+
+- [2026-11-25 23:32 CET] Full benchmark 56/108 recorded: FAIL distribute__Lettuce_Pot(d)_FloorPlan4_V1; steps=17; failure reason=Max_Repeats. Raw task evidence remains in results/full_qwen_20261125T085220Z/run/.
+
+- [2026-11-25 23:35 CET] Full benchmark 57/108 recorded: FAIL putaway__Silverware_FloorPlan11_V1-Spoon Fork; steps=17; failure reason=Max_Steps. Raw task evidence remains in results/full_qwen_20261125T085220Z/run/.
+
+- [2026-11-25 23:51 CET] Full benchmark 58/108 recorded: FAIL coffee__Mug(d)_FloorPlan14_V1; steps=26; failure reason=Max_Repeats. Raw task evidence remains in results/full_qwen_20261125T085220Z/run/.
+
+- [2026-11-26 00:11 CET] Full benchmark 59/108 recorded: FAIL cook__PotatoSliced_FloorPlan19_V1; steps=34; failure reason=Max_Repeats. Raw task evidence remains in results/full_qwen_20261125T085220Z/run/.
+
+- [2026-11-26 00:20 CET] Full benchmark 60/108 recorded: FAIL cook__Egg_Pan(d)_Plate(d)_FloorPlan28_V1; steps=37; failure reason=Max_Repeats. Raw task evidence remains in results/full_qwen_20261125T085220Z/run/.
+
+- [2026-11-26 00:21 CET] Full benchmark 61/108 recorded: FAIL coffee__empty_FloorPlan26_V1; steps=8; failure reason=Max_Repeats. Raw task evidence remains in results/full_qwen_20261125T085220Z/run/.
+
+- [2026-11-26 00:22 CET] Full benchmark 62/108 recorded: PASS turn_on_tv__FloorPlan212_V1; steps=5; failure reason=None. Raw task evidence remains in results/full_qwen_20261125T085220Z/run/.
+
+- [2026-11-26 00:45 CET] Full benchmark 63/108 recorded: FAIL cook__PotatoSliced_Pan(d)_FloorPlan20_V1; steps=42; failure reason=Max_Failures. Raw task evidence remains in results/full_qwen_20261125T085220Z/run/.
+
+- [2026-11-26 00:59 CET] Full benchmark 64/108 recorded: FAIL coffee__empty_FloorPlan19_V1; steps=65; failure reason=Max_Failures. Raw task evidence remains in results/full_qwen_20261125T085220Z/run/.
+
+- [2026-11-26 01:07 CET] Full benchmark 65/108 recorded: FAIL settable__has_coffee_FloorPlan11_V1; steps=8; failure reason=Max_Repeats. Raw task evidence remains in results/full_qwen_20261125T085220Z/run/.
+
+- [2026-11-26 01:09 CET] Full benchmark 66/108 recorded: FAIL distribute__Tomato_Plate(d)_Bowl_Pot_FloorPlan22_V1; steps=10; failure reason=Max_Repeats. Raw task evidence remains in results/full_qwen_20261125T085220Z/run/.
+
+- [2026-11-26 01:13 CET] Full benchmark 67/108 recorded: FAIL distribute__Apple_Bowl_FloorPlan19_V1; steps=17; failure reason=Max_Steps. Raw task evidence remains in results/full_qwen_20261125T085220Z/run/.
+
+- [2026-11-26 01:24 CET] Full benchmark 68/108 recorded: FAIL putaway__Dishes_Plate(d)_FloorPlan16_V1-Bowl Plate; steps=37; failure reason=Max_Steps. Raw task evidence remains in results/full_qwen_20261125T085220Z/run/.
+
+- [2026-11-26 01:34 CET] Full benchmark 69/108 recorded: FAIL cook__Potato_Bowl(d)_FloorPlan21_V1; steps=34; failure reason=Max_Repeats. Raw task evidence remains in results/full_qwen_20261125T085220Z/run/.
+
+- [2026-11-26 01:45 CET] Full benchmark 70/108 recorded: FAIL distribute__Apple_Plate_FloorPlan25_V1; steps=21; failure reason=Max_Steps. Raw task evidence remains in results/full_qwen_20261125T085220Z/run/.
+
+- [2026-11-26 01:51 CET] Full benchmark 71/108 recorded: FAIL cook__PotatoSliced_Pan(d)_FloorPlan16_V1; steps=24; failure reason=Max_Repeats. Raw task evidence remains in results/full_qwen_20261125T085220Z/run/.
+
+- [2026-11-26 01:59 CET] Full benchmark 72/108 recorded: FAIL coffee__Mug(d)_FloorPlan12_V1; steps=44; failure reason=Max_Failures. Raw task evidence remains in results/full_qwen_20261125T085220Z/run/.
+
+- [2026-11-26 02:09 CET] Full benchmark 73/108 recorded: FAIL distribute__Tomato_Bowl(d)_FloorPlan26_V1; steps=30; failure reason=Max_Repeats. Raw task evidence remains in results/full_qwen_20261125T085220Z/run/.
+
+- [2026-11-26 02:14 CET] Full benchmark 74/108 recorded: FAIL putaway__Dishes_Cup(d)_FloorPlan23_V1-Cup Bowl Plate; steps=22; failure reason=Max_Repeats. Raw task evidence remains in results/full_qwen_20261125T085220Z/run/.
+
+- [2026-11-26 02:18 CET] Full benchmark 75/108 recorded: FAIL settable__has_coffee_FloorPlan7_V1; steps=15; failure reason=Max_Failures. Raw task evidence remains in results/full_qwen_20261125T085220Z/run/.
+
+- [2026-11-26 02:39 CET] Full benchmark 76/108 recorded: FAIL cook__PotatoSliced_Plate(d)_FloorPlan23_V1; steps=47; failure reason=Max_Repeats. Raw task evidence remains in results/full_qwen_20261125T085220Z/run/.
+
+- [2026-11-26 02:44 CET] Full benchmark 77/108 recorded: PASS putaway__Dishes_FloorPlan1_V1-Cup Plate; steps=19; failure reason=None. Raw task evidence remains in results/full_qwen_20261125T085220Z/run/.
+
+- [2026-11-26 02:46 CET] Full benchmark 78/108 recorded: FAIL distribute__Apple_Plate_Bowl_FloorPlan13_V1; steps=9; failure reason=Max_Repeats. Raw task evidence remains in results/full_qwen_20261125T085220Z/run/.
+
+- [2026-11-26 02:53 CET] Full benchmark 79/108 recorded: FAIL distribute__Lettuce_Pot_FloorPlan7_V1; steps=21; failure reason=Max_Steps. Raw task evidence remains in results/full_qwen_20261125T085220Z/run/.
+
+- [2026-11-26 02:56 CET] Full benchmark 80/108 recorded: FAIL distribute__Apple_Bowl(d)_Pot_FloorPlan11_V1; steps=13; failure reason=Max_Repeats. Raw task evidence remains in results/full_qwen_20261125T085220Z/run/.
+
+- [2026-11-26 02:57 CET] Full benchmark 81/108 recorded: FAIL distribute__Apple_Plate_Pot_FloorPlan1_V1; steps=8; failure reason=Max_Repeats. Raw task evidence remains in results/full_qwen_20261125T085220Z/run/.
+
+- [2026-11-26 03:20 CET] Full benchmark 82/108 recorded: FAIL cook__PotatoSliced_Plate(d)_FloorPlan16_V1; steps=41; failure reason=Max_Repeats. Raw task evidence remains in results/full_qwen_20261125T085220Z/run/.
+
+- [2026-11-26 03:39 CET] Full benchmark 83/108 recorded: FAIL coffee__has_coffee_FloorPlan12_V1; steps=51; failure reason=Max_Steps. Raw task evidence remains in results/full_qwen_20261125T085220Z/run/.
+
+- [2026-11-26 03:43 CET] Full benchmark 84/108 recorded: FAIL distribute__Lettuce_Plate(d)_Pan_FloorPlan25_V1; steps=19; failure reason=Max_Repeats. Raw task evidence remains in results/full_qwen_20261125T085220Z/run/.
+
+- [2026-11-26 03:49 CET] Full benchmark 85/108 recorded: FAIL distribute__Lettuce_Plate_Pot_FloorPlan21_V1; steps=27; failure reason=Max_Failures. Raw task evidence remains in results/full_qwen_20261125T085220Z/run/.
+
+- [2026-11-26 03:57 CET] Full benchmark 86/108 recorded: FAIL cook__Egg_FloorPlan2_V1; steps=25; failure reason=Max_Steps. Raw task evidence remains in results/full_qwen_20261125T085220Z/run/.
+
+- [2026-11-26 04:06 CET] Full benchmark 87/108 recorded: FAIL cook__PotatoSliced_Pan(d)_Plate(d)_FloorPlan28_V1; steps=33; failure reason=Max_Repeats. Raw task evidence remains in results/full_qwen_20261125T085220Z/run/.
+
+- [2026-11-26 04:25 CET] Full benchmark 88/108 recorded: FAIL cook__Bread_Plate(d)_FloorPlan25_V1; steps=73; failure reason=Max_Steps. Raw task evidence remains in results/full_qwen_20261125T085220Z/run/.
+
+- [2026-11-26 04:34 CET] Full benchmark 89/108 recorded: FAIL distribute__Tomato_Plate(d)_Bowl_FloorPlan10_V1; steps=12; failure reason=Max_Repeats. Raw task evidence remains in results/full_qwen_20261125T085220Z/run/.
+
+- [2026-11-26 05:04 CET] Full benchmark 90/108 recorded: FAIL cook__Egg_Pan(d)_FloorPlan13_V1; steps=58; failure reason=Max_Repeats. Raw task evidence remains in results/full_qwen_20261125T085220Z/run/.
+
+- [2026-11-26 05:11 CET] Full benchmark 91/108 recorded: FAIL distribute__Lettuce_Plate(d)_Pot_FloorPlan2_V1; steps=31; failure reason=Max_Repeats. Raw task evidence remains in results/full_qwen_20261125T085220Z/run/.
+
+- [2026-11-26 05:25 CET] Full benchmark 92/108 recorded: FAIL cook__Egg_Pan(d)_FloorPlan5_V1; steps=15; failure reason=Max_Repeats. Raw task evidence remains in results/full_qwen_20261125T085220Z/run/.
+
+- [2026-11-26 05:58 CET] Full benchmark 93/108 recorded: FAIL settable__empty_FloorPlan15_V1; steps=73; failure reason=Max_Failures. Raw task evidence remains in results/full_qwen_20261125T085220Z/run/.
+
+- [2026-11-26 06:32 CET] Full benchmark 94/108 recorded: FAIL settable__empty_FloorPlan4_V1; steps=62; failure reason=Max_Repeats. Raw task evidence remains in results/full_qwen_20261125T085220Z/run/.
+
+- [2026-11-26 06:46 CET] Full benchmark 95/108 recorded: FAIL putaway__Dishes_Plate(d)_FloorPlan28_V1-Cup Plate; steps=57; failure reason=Max_Steps. Raw task evidence remains in results/full_qwen_20261125T085220Z/run/.
+
+- [2026-11-26 06:47 CET] Full benchmark 96/108 recorded: PASS distribute__Tomato_Plate_FloorPlan12_V1; steps=6; failure reason=None. Raw task evidence remains in results/full_qwen_20261125T085220Z/run/.
+
+- [2026-11-26 07:06 CET] Full benchmark 97/108 recorded: FAIL putaway__Dishes_Mug(d)_FloorPlan18_V1-Cup Bowl Mug Plate; steps=87; failure reason=Max_Steps. Raw task evidence remains in results/full_qwen_20261125T085220Z/run/.
+
+- [2026-11-26 07:11 CET] Full benchmark 98/108 recorded: FAIL cook__Potato_FloorPlan12_V1; steps=15; failure reason=Max_Repeats. Raw task evidence remains in results/full_qwen_20261125T085220Z/run/.
+
+- [2026-11-26 07:22 CET] Full benchmark 99/108 recorded: FAIL putaway__Silverware_FloorPlan4_V1-ButterKnife Fork Ladle Knife; steps=45; failure reason=Max_Steps. Raw task evidence remains in results/full_qwen_20261125T085220Z/run/.
+
+- [2026-11-26 07:31 CET] Full benchmark 100/108 recorded: FAIL cook__Potato_FloorPlan5_V1; steps=21; failure reason=Max_Repeats. Raw task evidence remains in results/full_qwen_20261125T085220Z/run/.
+
+- [2026-11-26 07:42 CET] Full benchmark 101/108 recorded: FAIL cook__Bread_FloorPlan2_V1; steps=37; failure reason=Max_Steps. Raw task evidence remains in results/full_qwen_20261125T085220Z/run/.
+
+- [2026-11-26 08:05 CET] Full benchmark 102/108 recorded: FAIL putaway__Dishes_Bowl(d)_FloorPlan3_V1-Cup Bowl Pot Mug; steps=68; failure reason=Max_Repeats. Raw task evidence remains in results/full_qwen_20261125T085220Z/run/.
+
+- [2026-11-26 08:34 CET] Full benchmark 103/108 recorded: FAIL cook__Egg_Pan(d)_FloorPlan10_V1; steps=97; failure reason=Max_Steps. Raw task evidence remains in results/full_qwen_20261125T085220Z/run/.
+
+- [2026-11-26 08:35 CET] Full benchmark 104/108 recorded: PASS turn_on_tv__FloorPlan203_V1; steps=3; failure reason=None. Raw task evidence remains in results/full_qwen_20261125T085220Z/run/.
+
+- [2026-11-26 08:47 CET] Full benchmark 105/108 recorded: FAIL cook__PotatoSliced_Pan(d)_Plate(d)_FloorPlan14_V1; steps=8; failure reason=Max_Repeats. Raw task evidence remains in results/full_qwen_20261125T085220Z/run/.
+
+- [2026-11-26 08:53 CET] Full benchmark 106/108 recorded: PASS putaway__Dishes_Mug(d)_FloorPlan1_V1-Bowl Mug Plate; steps=27; failure reason=None. Raw task evidence remains in results/full_qwen_20261125T085220Z/run/.
+
+- [2026-11-26 09:08 CET] Full benchmark 107/108 recorded: FAIL cook__Bread_FloorPlan20_V1; steps=24; failure reason=Max_Failures. Raw task evidence remains in results/full_qwen_20261125T085220Z/run/.
+
+- [2026-11-26 09:25 CET] Full benchmark 108/108 recorded: FAIL cook__Potato_Bowl(d)_FloorPlan28_V1; steps=67; failure reason=Max_Failures. Raw task evidence remains in results/full_qwen_20261125T085220Z/run/.
+
+- [2026-11-26 09:25 CET] Full benchmark process exited 0: 108/108 task results recorded, 10 passed and 98 failed. Complete=True. Failure reasons={'Max_Steps': 28, 'Max_Repeats': 57, 'Max_Failures': 13}. Source/task hash changes=[]; placement cache changed=True (before/after copies preserved; not automatically restored). Final summary: results/full_qwen_20261125T085220Z/summary.json. Console and raw evidence retained; no automatic rerun, source fix, commit, or publication. Any unrecorded tasks remain unevaluated.
+
+
+## November 26, 2026 — Verify completed full evaluation (10:29 CET)
+
+- User requested completion status. Independently read official raw results and
+  confirmed 108 unique results exactly match the 108 source task names.
+- Final result: 10/108 passed (9.26%), 98 failed; 57 Max_Repeats,
+  28 Max_Steps, 13 Max_Failures. Process exited 0 at 09:25 CET November 26,
+  elapsed approximately 23h33m. These are episode outcomes from one full pass.
+- Observer completed; source/task hash check found no changes. Benchmark-generated
+  placement_cache.json and defective_containers.json remain modified; not restored
+  in this status review. Raw evidence and final summary remain preserved.
+- Class slide remains the timestamped November 25 interim snapshot (4/47);
+  it has not been updated to final results. No rerun, source change, or publication.
+
+
+## November 26, 2026 — Update class slide with final results (10:52 CET)
+
+- User requested the slide reflect the completed evaluation. Preserved its
+  existing pre-evaluation version in presentations/class_update_2026-11-25/
+  archive_before_final_results/ before updating the generator and outputs.
+- Updated editable PowerPoint, PDF, and PNG with 10/108 passed, 98 failed,
+  9.26% success, 23h33m evaluation duration, and final stopping categories
+  (57 repetition, 28 step, 13 consecutive-failure limits). Retained process
+  diagram, implementation contributions, separate sanity baseline, and explicit
+  pretrained-model/no-training statement. Updated notes and final snapshot JSON.
+- Verified one-slide PPTX, presenter notes, final numbers against raw results,
+  one-page PDF and text extraction. Final PNG visually checked without overlap.
+  No evaluation rerun, commit, or publication.
+
+
+## November 26, 2026 — Browse full-run screenshots (11:18 CET)
+
+- User asked to see screenshots of the evaluation runs. Confirmed 108 episode
+  folders, 3,595 recorded decisions, and 10,999 PNG files (approximately 8.8 GiB,
+  including repeated working images). Earlier replay viewer covers older runs.
+- Built an offline static screenshot report at
+  results/full_qwen_20261125T085220Z/screenshot_report/index.html, with separate
+  pass/fail task listings and all recorded decisions, input screenshots, action
+  status, execution logs, raw model responses, and prompt excerpts. Links use
+  unchanged local originals; no screenshot duplication or new inference.
+- Validated 108 episode pages, all 3,595 model-input image paths, and all report
+  links. Input images explicitly labeled pre-action; final success comes from
+  evaluator, not a fabricated final screenshot. Browser rendering unverified.
+  Generator and validation JSON preserved beside report; no deployment/publication.
+
+
+## November 26, 2026 — Investigate low full-benchmark success (11:34 CET)
+
+- User requested advice on the low success rate. Read project guidance, prior
+  progress, full-run summary/config, all 108 raw result records and plan traces,
+  and official runner prompt/feedback/parsing code. No inference or rerun.
+- Verified 10/108 (9.26%) overall. Task-family passes: turn_on_tv 3/3,
+  putaway 4/21, distribute 3/27, cook 0/36, coffee 0/9, settable 0/9,
+  clean_mirror 0/3. Stopping categories remain 57 Max_Repeats, 28 Max_Steps,
+  13 Max_Failures; these are termination conditions, not causal labels.
+- Across 3,595 recorded decisions, 551 were invalid_response (15.33%):
+  460 lacked a parser-recognized Action line, 51 had invalid-object errors,
+  and 40 had other parser errors. 85 episodes had invalid_response errors.
+  Error-message counts include 325 incompatible placements, 247 invisible-object
+  pickups, 219 no-object-held errors, and 87 pickups with occupied hands.
+  Counts describe recorded errors and can overlap across episodes.
+- Concrete failure: distribute__Apple_Plate_Pot_FloorPlan1_V1 repeats unsupported
+  OPEN Door for all eight decisions. Coffee__empty_FloorPlan19_V1 completes
+  drink/store/clean subgoals but leaves CoffeeMachine toggled on; late responses
+  declare completion without a valid action. Completion-related wording occurs
+  in 31 missing-action responses across nine episodes (heuristic text count).
+- Run uses feedback_type=simple, full_steps=true, include_common_sense=false,
+  use_memory=true, 16K model context, 8,192 max completion tokens. Official
+  history_to_prompt omits error reasons for simple feedback; detailed feedback
+  includes them. Plan memory/history fields are empty, but source maintains and
+  supplies separate live memory/history variables; empty fields do NOT establish
+  missing model memory. Some long repetitive responses warrant token-budget
+  instrumentation; truncation is not established from saved traces.
+- Recommendations only: preserve official baseline; choose a small stratified
+  development subset plus separate held-out tasks; first ablate existing detailed
+  feedback, then shorter-response/full_steps settings and common-sense rules
+  separately; validate exact legal actions and end-state obligations; instrument
+  prompt tokens/finish reasons before changing context; compare another model on
+  identical tasks/settings if needed. Do not relax goal checks or simply raise
+  repetition limits. Any custom prompt/controller is a separately labeled variant.
+- Initial exploratory scripts needed nullable step_errors handling; corrected.
+  Reading sample_prompt as a file failed because it is a directory; located
+  sample_prompt/sample_prompt.txt. Shell sandbox failed to initialize; read-only
+  analysis used approved escalated commands. Existing unrelated changes preserved.
+- Evidence: results/full_qwen_20261125T085220Z/summary.json and run/Test/
+  magt_benchmark/*/test_results.json, config.json, Plans/*/plan.json;
+  external AsgardBench/Model/model_tester.py and prompt_templates.py. No benchmark
+  source/config/cache changes, model requests, training, commit, or publication.
+
+## November 26, 2026 — Two downloadable screenshot sequences (12:23 CET)
+
+- User requested just two image sequences from the latest run, one failure and
+  one success. Created two numbered PNG contact sheets containing all recorded
+  decisions for selected official full-run episodes: failure
+  distribute__Apple_Plate_Pot_FloorPlan1_V1 (8 rejected OPEN Door decisions,
+  Max_Repeats), success distribute__Tomato_Plate_FloorPlan12_V1 (6 successful
+  actions; evaluator PASS). Each sheet reads left to right then down.
+- Images are saved model inputs BEFORE each action, explicitly labeled;
+  evaluator outcome is separate from visual evidence of the final action.
+  Source screenshots preserved. No inference, rerun, or benchmark changes.
+- Verified outcomes against test_results.json and plan.json, all 14 source
+  paths/hashes, PNG integrity, and visually inspected both sheet previews.
+  Initial candidate success lookup incorrectly assumed a failed-plan underscore
+  prefix; resolved by looking up the saved plan name. Sandbox initialization
+  failed; authorized local commands ran outside that broken sandbox.
+- Artifacts: results/full_qwen_20261125T085220Z/image_sequences/
+  failure_sequence.png (2.6 MB), success_sequence.png (2.6 MB), sources.json,
+  build_sequences.py, and previews. Existing unrelated changes preserved;
+  no commit or publication.
+
+
+## November 26, 2026 — Standalone two-sequence download
+
+- User requested a separate smaller folder with one success and one failure from the latest 108-task run. Created `results/full_qwen_two_sequences/` and `results/full_qwen_two_sequences.zip`.
+- Included complete recorded success distribute__Tomato_Plate_FloorPlan12_V1 (6 decisions) and failure distribute__Apple_Plate_Pot_FloorPlan1_V1 (8 decisions, Max_Repeats), matching the earlier contact sheets. Included an offline HTML screenshot report, original input PNGs, unchanged plans/sample prompts, selected evaluator records, and both contact sheets. Omitted repeated temporary working images.
+- Verified selected evaluator outcomes, SHA-256 equality for copied evidence, all local HTML links, 14 decision images, and ZIP integrity. This is an extraction of existing evidence, not a benchmark rerun. Original full-run data preserved. Browser rendering was not rechecked. Sandbox initialization failed; commands used approved escalation. No commit or publication.
+
+
+## December 3, 2026 — Review next steps after low full-run success
+
+- User requested recommendations grounded in prior results and progress.md.
+  Read project instructions, latest progress entries, full-run summary, launcher,
+  and official prompt/configuration wiring. No prior-chat search capability was
+  available among connected tools; the saved project log supplied the context.
+- Reconfirmed summary totals: 10/108 passed (9.26%), 98 failed; 57 Max_Repeats,
+  28 Max_Steps, 13 Max_Failures. Detailed error counts and examples below are
+  drawn from the November 26 investigation, not newly recomputed trace statistics.
+- Proposed first experiment: select a fixed development subset spanning task
+  families, preserve separate held-out tasks and identical initial setup/cache
+  conditions, and compare simple versus detailed feedback with the same model
+  and all other settings fixed using the official runner. Detailed feedback is
+  supported by existing official configuration. Its benefit is unverified.
+- Proposed follow-ups: test full_steps=false separately, then common-sense
+  rules; compare task success, invalid-response frequency, repeated failed
+  actions and decision counts. Instrument token usage/finish reasons before
+  attributing failures to context truncation. Validate promising settings on
+  held-out tasks before another full evaluation. No prediction of improvement.
+- Sandbox initialization again failed (bwrap loopback operation not permitted);
+  approved escalated local commands allowed review. Only this dated log entry
+  was added; no benchmark/source/config/cache changes, inference, training,
+  rerun, commit, or publication.
+
+
+## December 3, 2026 — Prepare fixed development baseline
+
+- User authorized the first planned step: a fixed task subset evaluated with
+  the original settings, and explicitly requested ongoing progress reporting.
+- Read project/external AGENTS.md, latest progress, original run configuration,
+  official task-loading/configuration/cache code, and server metadata. Verified
+  all original full-run manifest source/task hashes still match. Model server
+  0.40.15 and original Qwen alias are available; no evaluation was active.
+- Fixed selection: two tasks per family (14 total), ordered within each family
+  by SHA-256 of `feedback-ablation-v1:` plus task name. Prior outcomes were not
+  used for selection. Remaining 94 tasks are reserved from development tuning;
+  they were previously evaluated, so are not an untouched test set. Equal family
+  weighting makes this a diagnostic subset, not an estimate of full-suite success.
+- Preparing unchanged official-runner invocations with original full-run flags,
+  task JSON/seeds/initial poses preserved, and an isolated source/cache copy per
+  task. Freeze current cache bytes for later paired arms; historical full-run
+  cache state differed. Fresh per-task copies prevent cache learning across tasks
+  or contaminating the external benchmark. No detailed-feedback arm authorized
+  or started in this step. Preparation ongoing as of 08:55 CET.
+
+- [2026-12-03T08:57:04.980616+01:00] Development baseline: prepared 14 fixed tasks (two per family); 94 reserved. Frozen task/source/cache hashes and original config: results/development_baseline_20261203T075704Z/manifest.json. No inference yet.
+
+- [2026-12-03T08:58:02.262609+01:00] Development baseline: started baseline, original simple feedback/full_steps=true and all original flags; results/development_baseline_20261203T075704Z/summary.json.
+
+- [2026-12-03T08:58:02.266970+01:00] Development baseline: task 1/14 started: clean_mirror__FloorPlan406_V1.
+
+- [2026-12-03T08:59:31.557728+01:00] Baseline validation: 14/94 split is disjoint; all 108 source plan hashes and frozen file hashes verified; Python syntax and official CLI flags checked; copied package import path verified; actual saved official config exactly matches original full-run config. Live Ollama reports the original model digest, GPU allocation and context_length=16384; AI2-THOR and model-selected actions are executing. Metric invalid_response labels cross-checked against prior raw records. Protocol report: reports/development_baseline_2026-12-03.md (all local links checked). git diff --check passed. Supervisor continues recording progress; this is not yet a completed baseline.
+
+- [2026-12-03T09:03:32.299500+01:00] Development baseline: 1/14 recorded: FAIL clean_mirror__FloorPlan406_V1; steps=21; reason=Max_Steps; invalid responses=1/21.
+
+- [2026-12-03T09:03:32.304341+01:00] Development baseline: task 2/14 started: clean_mirror__FloorPlan408_V1.
+
+- [2026-12-03T09:06:42.330108+01:00] Development baseline: 2/14 recorded: FAIL clean_mirror__FloorPlan408_V1; steps=16; reason=Max_Failures; invalid responses=0/16.
+
+- [2026-12-03T09:06:42.334152+01:00] Development baseline: task 3/14 started: coffee__Mug(d)_FloorPlan7_V1.
+
+- [2026-12-03T09:16:22.376486+01:00] Development baseline: 3/14 recorded: FAIL coffee__Mug(d)_FloorPlan7_V1; steps=40; reason=Max_Failures; invalid responses=19/40.
+
+- [2026-12-03T09:16:22.381814+01:00] Development baseline: task 4/14 started: coffee__has_coffee_FloorPlan3_V1.
+
+
+## December 3, 2026 — Check active baseline with user
+
+- At 2026-12-03T09:17:14+01:00, read current summary and checked recorded process IDs. Supervisor PID 2513873 is active; summary records 3/14 completed, all failed, and task 4 coffee__has_coffee_FloorPlan3_V1 started. The previous task child PID has exited as expected after task completion; current child PID was read from the summary but not independently checked.
+- Recommended completing this baseline before comparing detailed feedback on the same frozen tasks/cache/settings. No new evaluation, configuration change, or detailed-feedback arm started. Existing supervisor continues independently.
+- Normal shell sandbox initialization remains broken; approved escalated read-only commands used for status checks.
+
+- [2026-12-03T09:28:42.478666+01:00] Development baseline: 4/14 recorded: FAIL coffee__has_coffee_FloorPlan3_V1; steps=53; reason=Max_Repeats; invalid responses=2/53.
+
+- [2026-12-03T09:28:42.483031+01:00] Development baseline: task 5/14 started: cook__Egg_FloorPlan13_V1.
+
+- [2026-12-03T09:38:42.528588+01:00] Development baseline: 5/14 recorded: FAIL cook__Egg_FloorPlan13_V1; steps=22; reason=Max_Steps; invalid responses=6/22.
+
+- [2026-12-03T09:38:42.532947+01:00] Development baseline: task 6/14 started: cook__Bread_FloorPlan20_V1.
+
+- [2026-12-03T09:52:02.586061+01:00] Development baseline: 6/14 recorded: FAIL cook__Bread_FloorPlan20_V1; steps=14; reason=Max_Failures; invalid responses=8/14.
+
+- [2026-12-03T09:52:02.590239+01:00] Development baseline: task 7/14 started: distribute__Tomato_Plate_Pot_FloorPlan23_V1.
+
+- [2026-12-03T09:55:12.614006+01:00] Development baseline: 7/14 recorded: FAIL distribute__Tomato_Plate_Pot_FloorPlan23_V1; steps=13; reason=Max_Failures; invalid responses=1/13.
+
+- [2026-12-03T09:55:12.620839+01:00] Development baseline: task 8/14 started: distribute__Apple_Bowl(d)_Pot_FloorPlan11_V1.
+
+- [2026-12-03T10:03:42.665336+01:00] Development baseline: 8/14 recorded: FAIL distribute__Apple_Bowl(d)_Pot_FloorPlan11_V1; steps=32; reason=Max_Repeats; invalid responses=3/32.
+
+- [2026-12-03T10:03:42.669765+01:00] Development baseline: task 9/14 started: putaway__Dishes_Mug(d)_FloorPlan1_V1-Bowl Mug Plate.
+
+- [2026-12-03T10:16:12.736013+01:00] Development baseline: 9/14 recorded: PASS putaway__Dishes_Mug(d)_FloorPlan1_V1-Bowl Mug Plate; steps=39; reason=None; invalid responses=4/39.
+
+- [2026-12-03T10:16:12.741532+01:00] Development baseline: task 10/14 started: putaway__Dishes_Mug(d)_FloorPlan18_V1-Cup Bowl Mug Plate.
+
+- [2026-12-03T10:39:22.857847+01:00] Development baseline: 10/14 recorded: FAIL putaway__Dishes_Mug(d)_FloorPlan18_V1-Cup Bowl Mug Plate; steps=36; reason=Max_Repeats; invalid responses=12/36.
+
+- [2026-12-03T10:39:22.862343+01:00] Development baseline: task 11/14 started: settable__Mug(d)_FloorPlan20_V1.
+
+- [2026-12-03T11:04:02.959741+01:00] Development baseline: 11/14 recorded: FAIL settable__Mug(d)_FloorPlan20_V1; steps=36; reason=Max_Repeats; invalid responses=15/36.
+
+- [2026-12-03T11:04:02.964174+01:00] Development baseline: task 12/14 started: settable__empty_FloorPlan15_V1.
+
+- [2026-12-03T11:09:12.996523+01:00] Development baseline: 12/14 recorded: FAIL settable__empty_FloorPlan15_V1; steps=18; reason=Max_Failures; invalid responses=2/18.
+
+- [2026-12-03T11:09:13.009241+01:00] Development baseline: task 13/14 started: turn_on_tv__FloorPlan203_V1.
+
+- [2026-12-03T11:10:53.065511+01:00] Development baseline: 13/14 recorded: PASS turn_on_tv__FloorPlan203_V1; steps=5; reason=None; invalid responses=0/5.
+
+- [2026-12-03T11:10:53.070047+01:00] Development baseline: task 14/14 started: turn_on_tv__FloorPlan202_V1.
+
+- [2026-12-03T11:12:03.088678+01:00] Development baseline: 14/14 recorded: PASS turn_on_tv__FloorPlan202_V1; steps=5; reason=None; invalid responses=0/5.
+
+- [2026-12-03T11:12:03.108673+01:00] Development baseline: final state=complete; 14/14 tasks, 3 passed; external file hash changes=[]. Results: results/development_baseline_20261203T075704Z/summary.json. No detailed-feedback experiment, training, commit, or publication.
+
+
+## December 3, 2026 — Verify final development baseline status
+
+- At 2026-12-03T12:20:19+01:00, user requested running-work and new-result status. Read progress.md, project guidance, and results/development_baseline_20261203T075704Z/summary.json. Confirmed complete=true: 14/14 tasks, 3 passed (21.43%), 11 failed; 350 recorded decisions and 73 invalid responses (20.86%). Stops: 5 Max_Failures, 4 Max_Repeats, 2 Max_Steps. Successful episodes: one putaway task in FloorPlan1 and both TV tasks.
+- Finished at 11:12:03 CET after approximately 2h14m. Live process check found neither recorded supervisor PID 2513873 nor child PID 2518778, and no benchmark/AI2-THOR process; two Ollama server processes remain running. No detailed-feedback comparison has been started according to the saved log.
+- This fixed, equally weighted development subset is not directly comparable to the prior full-suite 10/108 result. Summary external_hash_changes is empty. Normal sandbox initialization failed; approved escalated commands enabled local review. Only this status entry was added; no inference, evaluation launch, configuration change, commit, or publication.
+
+- [2026-12-03T12:35:35.108816+01:00] Detailed-feedback comparison: prepared paired arm from results/development_baseline_20261203T075704Z; only config difference: feedback_type simple -> detailed. All frozen source/cache hashes, 108 external task hashes, 14 baseline dataset hashes, server version, and model digest verified. Artifacts: results/development_detailed_20261203T113535Z. No inference yet.
+
+
+## December 3, 2026 — Start paired detailed-feedback experiment
+
+- At 2026-12-03T12:36:10+01:00, user authorized the detailed-feedback comparison and requested that work be recorded here. Re-read project/external guidance, recent progress, baseline supervision/protocol, frozen manifest, and official feedback wiring. Detailed feedback includes simulator/benchmark error reasons in the model history; it is not generated by a second model.
+- Added scripts/run_detailed_feedback.py and generalized baseline supervisor progress labels without changing the official action loop. Prepared results/development_detailed_20261203T113535Z/ from the completed baseline. Only official configuration difference is feedback_type=simple -> detailed; same 14 tasks/order, seeds/poses, model digest, server version, full_steps, memory, prompts, token/action limits, and starting per-task caches. Frozen source/cache files, external source/all 108 task hashes, and all 14 baseline dataset hashes verified. Baseline artifacts preserved.
+- Supervisor will log every start/outcome and final state, stop on infrastructure/integrity/configuration failures without automatic episode reruns, and generate comparison.json/comparison.md with paired success transitions, decisions, invalid responses, and adjacent identical failed action/object pairs on exit. Protocol: reports/detailed_feedback_2026-12-03.md.
+- Both supervision scripts passed syntax checks and git diff --check passed. Existing unrelated changes preserved. Shell sandbox remains unavailable, so approved escalated local commands are used. No training, commit, or publication; no improvement claim before results.
+
+- [2026-12-03T12:36:10.217864+01:00] Detailed-feedback comparison: started official evaluation, feedback_type=detailed, full_steps=True; results/development_detailed_20261203T113535Z/summary.json.
+
+- [2026-12-03T12:36:10.222317+01:00] Detailed-feedback comparison: task 1/14 started: clean_mirror__FloorPlan406_V1.
+
+- [2026-12-03T12:37:11.188492+01:00] Detailed-feedback comparison: Live supervisor PID 2521192 and first official child PID 2521193 verified active. Actual saved official config exactly matches detailed manifest; loaded model digest matches baseline and context_length=16384. Frozen official history formatter checked directly: simple supplies Failure; detailed supplies Failure plus the actual error reason with instance suffixes removed. Initial isolated formatter check lacked a Literal annotation import; corrected validation namespace and checks passed, with no evaluation changes. Model-selected actions are executing; no completed task outcome yet. Validation: results/development_detailed_20261203T113535Z/validation.json and server_ps_validation.json.
+
+- [2026-12-03T12:40:00.254313+01:00] Detailed-feedback comparison: 1/14 recorded: PASS clean_mirror__FloorPlan406_V1; steps=20; reason=None; invalid responses=0/20.
+
+- [2026-12-03T12:40:00.258623+01:00] Detailed-feedback comparison: task 2/14 started: clean_mirror__FloorPlan408_V1.
+
+- [2026-12-03T12:47:10.299723+01:00] Detailed-feedback comparison: 2/14 recorded: FAIL clean_mirror__FloorPlan408_V1; steps=16; reason=Max_Steps; invalid responses=3/16.
+
+- [2026-12-03T12:47:10.304031+01:00] Detailed-feedback comparison: task 3/14 started: coffee__Mug(d)_FloorPlan7_V1.
+
+- [2026-12-03T12:50:21+01:00] Detailed-feedback status review: live supervisor PID 2521192 and current official runner verified active; 2/14 completed, 1 passed and 1 failed; current task 3/14 coffee__Mug(d)_FloorPlan7_V1. FloorPlan406 mirror changed from baseline FAIL to detailed PASS (20 decisions, zero invalid responses); FloorPlan408 mirror remains FAIL (Max_Steps; 16 decisions, 3 invalid responses). Across these two completed pairs, simple had 1/37 invalid responses and 8 adjacent identical failed-action pairs; detailed has 3/36 invalid responses and zero adjacent identical failed-action pairs. Early paired observations do not establish an overall benefit. No changes or restarts; experiment continues. Source: results/development_detailed_20261203T113535Z/summary.json.
+
+- [2026-12-03T13:03:30.400020+01:00] Detailed-feedback comparison: 3/14 recorded: FAIL coffee__Mug(d)_FloorPlan7_V1; steps=58; reason=Max_Steps; invalid responses=3/58.
+
+- [2026-12-03T13:03:30.405329+01:00] Detailed-feedback comparison: task 4/14 started: coffee__has_coffee_FloorPlan3_V1.
+
+- [2026-12-03T13:15:50.468228+01:00] Detailed-feedback comparison: 4/14 recorded: PASS coffee__has_coffee_FloorPlan3_V1; steps=53; reason=None; invalid responses=1/53.
+
+- [2026-12-03T13:15:50.472368+01:00] Detailed-feedback comparison: task 5/14 started: cook__Egg_FloorPlan13_V1.
+
+- [2026-12-03T13:26:00.525559+01:00] Detailed-feedback comparison: 5/14 recorded: FAIL cook__Egg_FloorPlan13_V1; steps=29; reason=Max_Steps; invalid responses=4/29.
+
+- [2026-12-03T13:26:00.529591+01:00] Detailed-feedback comparison: task 6/14 started: cook__Bread_FloorPlan20_V1.
+
+- [2026-12-03T13:29:20.548469+01:00] Detailed-feedback comparison: 6/14 recorded: FAIL cook__Bread_FloorPlan20_V1; steps=11; reason=Max_Failures; invalid responses=1/11.
+
+- [2026-12-03T13:29:20.552545+01:00] Detailed-feedback comparison: task 7/14 started: distribute__Tomato_Plate_Pot_FloorPlan23_V1.
+
+- [2026-12-03T13:31:30.568832+01:00] Detailed-feedback comparison: 7/14 recorded: FAIL distribute__Tomato_Plate_Pot_FloorPlan23_V1; steps=13; reason=Max_Repeats; invalid responses=0/13.
+
+- [2026-12-03T13:31:30.572951+01:00] Detailed-feedback comparison: task 8/14 started: distribute__Apple_Bowl(d)_Pot_FloorPlan11_V1.
+
+- [2026-12-03T13:45:30.646137+01:00] Detailed-feedback comparison: 8/14 recorded: FAIL distribute__Apple_Bowl(d)_Pot_FloorPlan11_V1; steps=53; reason=Max_Steps; invalid responses=4/53.
+
+- [2026-12-03T13:45:30.651350+01:00] Detailed-feedback comparison: task 9/14 started: putaway__Dishes_Mug(d)_FloorPlan1_V1-Bowl Mug Plate.
+
+- [2026-12-03T13:50:40.692635+01:00] Detailed-feedback comparison: 9/14 recorded: FAIL putaway__Dishes_Mug(d)_FloorPlan1_V1-Bowl Mug Plate; steps=27; reason=Max_Repeats; invalid responses=9/27.
+
+- [2026-12-03T13:50:40.697010+01:00] Detailed-feedback comparison: task 10/14 started: putaway__Dishes_Mug(d)_FloorPlan18_V1-Cup Bowl Mug Plate.
+
+- [2026-12-03T14:00:40.756992+01:00] Detailed-feedback comparison: 10/14 recorded: FAIL putaway__Dishes_Mug(d)_FloorPlan18_V1-Cup Bowl Mug Plate; steps=55; reason=Max_Repeats; invalid responses=0/55.
+
+- [2026-12-03T14:00:40.766453+01:00] Detailed-feedback comparison: task 11/14 started: settable__Mug(d)_FloorPlan20_V1.
+
+- [2026-12-03T14:23:00.916340+01:00] Detailed-feedback comparison: 11/14 recorded: FAIL settable__Mug(d)_FloorPlan20_V1; steps=54; reason=Max_Repeats; invalid responses=9/54.
+
+- [2026-12-03T14:23:00.921363+01:00] Detailed-feedback comparison: task 12/14 started: settable__empty_FloorPlan15_V1.
+
+- [2026-12-03T14:47:11.037200+01:00] Detailed-feedback comparison: 12/14 recorded: FAIL settable__empty_FloorPlan15_V1; steps=33; reason=Max_Repeats; invalid responses=13/33.
+
+- [2026-12-03T14:47:11.042366+01:00] Detailed-feedback comparison: task 13/14 started: turn_on_tv__FloorPlan203_V1.
+
+- [2026-12-03T14:48:31.064172+01:00] Detailed-feedback comparison: 13/14 recorded: PASS turn_on_tv__FloorPlan203_V1; steps=3; reason=None; invalid responses=0/3.
+
+- [2026-12-03T14:48:31.068302+01:00] Detailed-feedback comparison: task 14/14 started: turn_on_tv__FloorPlan202_V1.
+
+- [2026-12-03T14:49:41.083282+01:00] Detailed-feedback comparison: 14/14 recorded: PASS turn_on_tv__FloorPlan202_V1; steps=6; reason=None; invalid responses=0/6.
+
+- [2026-12-03T14:49:41.090511+01:00] Detailed-feedback comparison: final state=complete; 14/14 tasks, 4 passed; external file hash changes=[]. Results: results/development_detailed_20261203T113535Z/summary.json. No training, commit, or publication.
+
+- [2026-12-03T14:49:41.091777+01:00] Detailed-feedback comparison: paired comparison saved: results/development_detailed_20261203T113535Z/comparison.json; 14/14 paired outcomes; transitions={'fail_to_pass': 2, 'fail_to_fail': 9, 'pass_to_fail': 1, 'pass_to_pass': 2}. Inspect changed episodes before attributing a cause.
+
+
+## December 3, 2026 — All-task feedback investigation workspace
+
+- At 2026-12-03T16:27:16+01:00, user requested a downloadable HTML/screenshot workspace for all paired tasks, explicitly including prompts and model reasoning/output. Added scripts/build_feedback_workspace.py to extract existing evidence into results/feedback_investigation_workspace/ and results/feedback_investigation_workspace.zip. No benchmark rerun, inference, training, source/configuration/cache changes to existing runs, commit, or publication.
+- Includes 14 paired task pages, 28 complete episode timelines, all 781 decisions and original model-input screenshots, full recorded model responses including emitted reasoning, exact execution/parser logs, observations, memory/history/pose fields, evaluator goals, configs, and raw plans/results. Provides task/outcome filters, independent decision selectors, and downloadable per-task notes. Screenshots are before-action inputs; final outcomes come from the evaluator. No causal/root-cause findings asserted.
+- Prompt coverage verified against frozen model_tester.py: complete prompt text is saved only at decision 5. Included all 27 saved complete sample prompts with exact previous/current image assets, every saved partial_prompt, frozen prompt templates and history/request assembly source. The extractor may save only image references because its expected scene-state section marker is absent. Full API requests/full per-decision prompts were not saved and are not invented. Coverage is explained in prompts.html and each timeline.
+- Corrected earlier chat arithmetic: consecutive identical failed-action/object pairs are 88 simple versus 44 detailed (saved comparison.json), not 98 versus 44. Baseline/result artifacts remain unchanged.
+- Validation: 781 embedded model responses and prompt excerpts match raw records exactly; 28 episode decision counts, copied evidence SHA-256, 373 unique original PNG hashes, all local file/fragment links, and ZIP CRC integrity verified. Approximately 306.2 MiB archive. Headless Firefox rendering could not start because the installed snap rejects home directories outside /home; browser interaction/rendering remains unverified. Normal sandbox initialization still fails; approved escalated local commands used.
+
+
+## December 8, 2026 — Progress status review
+
+- At 2026-12-08T22:25:31+01:00, user requested overall progress. Read project instructions, progress history, README, and saved paired comparison. Latest prior recorded work is December 3: official full suite 10/108 passed; fixed development simple-feedback baseline 3/14 versus detailed 4/14, with two fail-to-pass and one pass-to-fail transitions. Repeated identical failed-action/object pairs were 88 versus 44. These development results do not establish reliability or a full-suite improvement.
+- Confirmed the recorded investigation workspace covers 14 paired tasks, 28 episodes, and 781 decisions. Next proposed work remains reviewing changed episodes and recurring failures before another intervention. No live process check, new evaluation, inference, training, source/configuration change, commit, or publication. Other chats were not directly retrieved; this review uses the persistent local record. Normal shell sandbox initialization failed; approved escalated local reads and this log append were used.
+
+
+## December 8, 2026 — Smaller feedback workspace downloads
+
+- At 2026-12-08T22:36:02+01:00, user reported VPN disconnections when downloading the approximately 306 MiB workspace. Transfer size is a possible cause, not verified. Added scripts/package_feedback_downloads.py and generated results/feedback_small_downloads/. Original workspace, original ZIP, benchmark evidence and PNG bytes preserved.
+- feedback_text.zip is 2,027,433 bytes and retains all 14 task comparisons, 28 timelines, all saved text prompts/model responses/logs, raw text evidence and prompt sources. HTML adds an optional-screenshot notice and missing-image labels. index.html lists optional screenshot packs for all tasks, prioritizing changed tasks 01/04/09. Every screenshot ZIP is under 4,000,000 bytes and independently extracts into the same feedback_review/ directory; no concatenation required. Mirror task 01 uses four image packs.
+- Validation: Python syntax, all HTML file destinations (core or optional original images), all ZIP CRCs and every packaged original PNG byte verified. Browser rendering and VPN download behavior remain unverified. No inference, benchmark run, training, commit or publication. Normal sandbox remains unavailable; approved escalated local commands used.
+
+- [2026-12-10T12:53:22.977886+01:00] Verified-state intervention: prepared 1 task(s), original IDs [1]; results/state_feedback_20261210T115322_948616Z/manifest.json. No inference yet.
+
+
+## December 10, 2026 — Verify sequence 1 and implement verified-state intervention
+
+- At 2026-12-10T12:54:48+01:00, user reported reasoning/action inconsistency and requested pickup preconditions, explicit current state, specific failure feedback, and progress logging. Reviewed both recorded sequence-1 arms. Simple: picked up SprayBottle at decision 4, attempted Cloth at 5/12/20 while occupied, successfully SPRAYed Mirror at 9, but failed overall. Detailed: occupied-hand failures at 9/13, eventual SPRAY at 16, CLEAN at 20, and task passed. Recorded descriptions do not establish reliable planning.
+- Existing official can_do_manual_action already rejects occupied-hand PICKUP and unsprayed/clothless Mirror CLEAN. Detailed history already includes the exact error; simple history suppresses the reason. The image prompt does not explicitly inject the available inventory observations or the verified spray flag. Thus the original failure is not an absent low-level pickup check.
+- Added interventions/state_feedback.py, scripts/run_state_feedback.py, tests/test_state_feedback.py. Preparation creates an isolated copy of the frozen official runner with a recorded patch and hashes. External AsgardBench and prior runs remain unchanged. State comes from live inventory metadata and raw_plan.goal.action_goals[Spray Mirror], explicitly a task-wide flag rather than an instance wetness sensor; missing data is unknown. A state block and last actual failure are appended to each prompt, and exact full per-decision prompts/state/image references are saved. No model claims become state.
+- Early guard in copied official Player rejects occupied-hand PICKUP before instance resolution, camera changes, or simulator dispatch. It records an ordinary failed step/error and consumes the official decision/failure budget; the model must choose the next action on the next regular decision. Other actions retain official parser, executor, setup, goals, stopping rules and full_steps settings. The arm uses detailed feedback and is explicitly a modified, privileged-state intervention. Supervisor labels now use the actual selected task count.
+- All six offline tests passed, including the actual patched official Player and model decision loop with fake responses/environment: failed-step accounting and zero camera/action dispatch on rejection, normal dispatch when free/other actions, truthful/unknown state, actual next-prompt specific error, and saved prompt/state artifacts. No model or simulator reliability inferred from offline tests. Pilot prepared at results/state_feedback_20261210T115322_948616Z; no live inference yet. Normal shell sandbox unavailable; approved escalated local commands used.
+
+- [2026-12-10T12:55:21.398062+01:00] Verified-state intervention: started official evaluation, feedback_type=detailed, full_steps=True; results/state_feedback_20261210T115322_948616Z/summary.json.
+
+- [2026-12-10T12:55:21.413162+01:00] Verified-state intervention: task 1/1 started: clean_mirror__FloorPlan406_V1.
+
+- [2026-12-10T13:00:31.456067+01:00] Verified-state intervention: 1/1 recorded: PASS clean_mirror__FloorPlan406_V1; steps=17; reason=None; invalid responses=0/17.
+
+- [2026-12-10T13:00:31.465190+01:00] Verified-state intervention: final state=complete; 1/1 tasks, 1 passed; external file hash changes=[]. Results: results/state_feedback_20261210T115322_948616Z/summary.json. No training, commit, or publication.
+
+- [2026-12-10T13:01:49+01:00] Verified-state intervention final review: isolated Qwen server initially stopped (connection refused before inference); restarted the existing 0.40.15 installation on 11435 without downloads/upgrades. Original server version/model digest verified; live context_length=16384 saved in server_ps_validation.json. Single task-01 pilot completed on first episode attempt: PASS in 17 decisions, 0 invalid responses, 0 repeated identical failed-action pairs, four failed actions (one inventory guard and three visibility errors). SPRAY at 6, occupied-hand Cloth pickup blocked at 8, PUT at 11, Cloth pickup at 15, CLEAN at 17. Runtime approximately 5m10s.
+- Verification: all 17 exact rendered prompt hashes, model responses, state blocks, input image paths and actual spray-flag transitions verified; rejection screenshots byte-identical and next prompt contains exact occupied-hand reason. Official evaluator confirms goals met. No external source/task/cache hash changes and no per-task cache changes. Six offline tests, source syntax, documentation links and git diff --check passed. Evidence: results/state_feedback_20261210T115322_948616Z/{summary,comparison,validation}.json; detailed report: reports/state_feedback_2026-12-10.md. Previous same-task simple failed in 21 decisions and detailed passed in 20; this one inspected-task pilot is not evidence of reliability, causal benefit, or generalization. Model still attempted an impossible pickup; guard contained it. No broader evaluation, training, commit or publication.
+
+- [2026-12-10T13:06:41.483632+01:00] Verified-state intervention: prepared 1 task(s), original IDs [2]; results/state_feedback_20261210T120641_461147Z/manifest.json. No inference yet.
+
+
+## December 10, 2026 — Test unchanged intervention on development task 02
+
+- At 2026-12-10T13:07:00+01:00, user explicitly requested testing the same state-feedback intervention on the second of the 14 development tasks, clean_mirror__FloorPlan408_V1. Previous simple feedback failed in 16 decisions (Max_Failures; 0 invalid responses; 7 repeated failed-action pairs); previous detailed feedback failed in 16 decisions (Max_Steps; 3 invalid responses; 0 repeated failed pairs).
+- Prepared results/state_feedback_20261210T120641_461147Z for original task ID 02 only. Its local directory will be tasks/01 because it is the first and only selected episode; task identity is recorded in the manifest. Verified identical intervention patch, frozen source/cache hashes, and official model/settings to the task-01 pilot. Selected task/dataset hash verified; no tuning or code changes. Existing isolated server available at 0.40.15; no other evaluation active. Official preflight will reverify external hashes and model/server identity before inference. No new outcome yet; no training, commit or publication.
+
+- [2026-12-10T13:07:00.155144+01:00] Verified-state intervention: started official evaluation, feedback_type=detailed, full_steps=True; results/state_feedback_20261210T120641_461147Z/summary.json.
+
+- [2026-12-10T13:07:00.159524+01:00] Verified-state intervention: task 1/1 started: clean_mirror__FloorPlan408_V1.
+
+- [2026-12-10T13:09:30.180327+01:00] Verified-state intervention: 1/1 recorded: PASS clean_mirror__FloorPlan408_V1; steps=12; reason=None; invalid responses=0/12.
+
+- [2026-12-10T13:09:30.189125+01:00] Verified-state intervention: final state=complete; 1/1 tasks, 1 passed; external file hash changes=[]. Results: results/state_feedback_20261210T120641_461147Z/summary.json. No training, commit, or publication.
+
+- [2026-12-10T13:10:29+01:00] Task-02 intervention final review: PASS clean_mirror__FloorPlan408_V1 in 12 decisions on the first episode attempt (~2m30s), 0 invalid responses, 0 adjacent identical failed-action pairs. Two failed actions: SPRAY without holding bottle at 1 (existing official check) and occupied-hand Cloth pickup at 5 (new early guard). Bottle picked up at 2; SPRAY succeeded at 3; bottle PUT at 7; Cloth picked up at 10; CLEAN at 12. Official evaluator confirms spray and clean-mirror goals. Earlier same-task simple/detailed runs both failed after 16 decisions; no tuning or configuration changes between intervention tasks 01 and 02.
+- Validation: same patch, frozen source/starting cache hashes and config as task-01 pilot; all 12 exact prompt hashes, nonempty model responses, state blocks and image paths verified. Spray flag remains false after failed SPRAY and turns true after successful SPRAY. Guard rejection preserves identical screenshot bytes, and exact occupied-hand reason reaches next prompt. External hashes unchanged; isolated task placement_cache.json changed as permitted (also changed in prior arms). Results and comparison: results/state_feedback_20261210T120641_461147Z/{summary,comparison,validation}.json; report updated: reports/state_feedback_2026-12-10.md. Both mirror tasks have passed once; reliability, causal effects and other-family performance remain unverified. No further tasks, inference retries, training, commit or publication.
+
+- [2026-12-10T14:03:36.081432+01:00] Verified-state intervention: prepared 1 task(s), original IDs [3]; results/state_feedback_20261210T130336_062145Z/manifest.json. No inference yet.
+
+
+## December 10, 2026 — Test unchanged intervention on development task 03 (coffee)
+
+- At 2026-12-10T14:03:59+01:00, user requested task 03 and a likely-cause explanation for any failure. Confirmed original ID 03 is coffee__Mug(d)_FloorPlan7_V1. Previous simple feedback failed in 40 decisions (Max_Failures; 19 invalid responses; 13 repeated failed pairs), detailed failed in 58 (Max_Steps; 3 invalid responses; 3 repeated failed pairs). Previous errors included dirty-mug coffee-machine rejection, empty-hand PUT, and occupied-hand pickup. These historical errors are context, not a diagnosis of the new run.
+- Prepared results/state_feedback_20261210T130336_062145Z for this task only. Verified identical patch, frozen source/starting cache hashes and configuration to the earlier mirror pilots; no per-task tuning or code changes. State block remains the same inventory/hand availability and benchmark mirror-spray flag (unknown if absent); no new coffee-state oracle fields added. Original task/dataset hash verified. Existing isolated 0.40.15 server available and no other benchmark evaluation active. Will inspect actual new rollout and evaluator errors before attributing a cause. No training, commit or publication.
+
+- [2026-12-10T14:03:59.067852+01:00] Verified-state intervention: started official evaluation, feedback_type=detailed, full_steps=True; results/state_feedback_20261210T130336_062145Z/summary.json.
+
+- [2026-12-10T14:03:59.072136+01:00] Verified-state intervention: task 1/1 started: coffee__Mug(d)_FloorPlan7_V1.
+
+- [2026-12-10T14:16:59.124608+01:00] Verified-state intervention: 1/1 recorded: FAIL coffee__Mug(d)_FloorPlan7_V1; steps=52; reason=Max_Failures; invalid responses=15/52.
+
+- [2026-12-10T14:16:59.131942+01:00] Verified-state intervention: final state=complete; 1/1 tasks, 0 passed; external file hash changes=[]. Results: results/state_feedback_20261210T130336_062145Z/summary.json. No training, commit, or publication.
+
+- [2026-12-10T14:21:47+01:00] Task-03 coffee intervention final review: FAIL in 52 decisions on the first episode attempt (~13m), Max_Failures from ten consecutive rejected responses at 43–52. Total 25 failed actions, 15 invalid responses (13 using invalid object Bottle, two long repetitive responses missing an Action line), 14 recorded repeated failed-action pairs, zero inventory-guard rejections. Mug remained dirty and unstored; Drink Coffee false. No successful coffee-machine ON, CLEAN or DRINK. Earlier simple/detailed runs failed in 40/58 decisions; this one unchanged intervention run does not demonstrate improvement.
+- Confirmed errors: dirty-mug coffee attempt at 2; invisible SinkBasin PUT at 4–6/29–32; empty-hand PUT at 24; CLEAN with faucet off at 39. Partial progress: mug reached sink at 34 and sponge picked up at 37. Main terminal loop used Bottle instead of an allowed name (WineBottle is listed). Parser logged the precise invalid-name reason, but next model feedback only contained Object name cannot be None; loss verified in saved prompts. Likely factors are failure to ground plans into valid actions and inadequate recovery feedback, rather than an occupied-hand issue. Exact causal benefit of better feedback or expanded state remains untested. No fixes or tuning applied during this run.
+- Validation: all 52 prompt hashes, model responses, state blocks and prior-error propagation verified. Initial absolute-image-path check failed because the official runner renamed the failed episode directory with an underscore. Resolved all input references in that renamed folder and verified current/previous image bytes against official step screenshots; saved image_reference_resolution.json without rewriting original evidence. Same intervention patch/config/frozen starting source and caches as mirror pilots, live context=16384, external hashes unchanged; isolated task placement cache changed as permitted. Before-action screenshots at 4 and 8 visually inspected. Report: reports/state_feedback_coffee_2026-12-10.md; results: results/state_feedback_20261210T130336_062145Z/{summary,comparison,validation,decision_analysis,image_reference_resolution}.json. Full API finish_reason/usage was not saved; repetition is observed but token/context truncation is unproven. No further evaluation, inference retries, training, commit or publication.
+
+
+## December 12, 2026 — Preserve parser rejection feedback (step 1 only)
+
+- At 2026-12-12T20:40:50+01:00, user authorized the first proposed fix and asked how it would work. Implemented an opt-in parser-feedback variant on the existing isolated verified-state arm. The original parser still extracts/rejects the same action/object; the existing failed decision/error retains its identity and count, but its generic scenario error message is replaced by the exact parser reason, attempted action/target, and general exact-vocabulary/action-line guidance. The next normal history/state prompt receives that reason. No model choice is replaced, no extra retry is granted, and no static prompt examples, schema constraints, model settings, state fields, guards or stopping rules are changed.
+- Added interventions/parser_feedback.py and --parser-feedback in scripts/run_state_feedback.py, with a distinct version/manifest and comparison against the saved failed task-03 v1 arm. Default preparation reproduces v1 source hashes exactly. The new frozen source may differ only in Model/model_tester.py and the added Model/parser_feedback.py; v1 runtime and external AsgardBench remain untouched.
+- Offline tests: first run failed one expectation because the unchanged official parser treats the incomplete text Action: PICKUP as Action content not found rather than Invalid format. Corrected the test expectation without changing the parser; all 10 tests then passed, including five invalid-output cases through the actual copied official Player/model loop, next-prompt/snapshot exact reasons, preservation of one failed decision/error per rejected attempt, normal actions/inventory feedback, and byte-identical default v1 source reproduction. Logs: /tmp/parser_feedback_tests_20261212.log and /tmp/parser_feedback_tests_20261212_pass.log. No inference yet.
+
+- [2026-12-12T20:40:50.993081+01:00] Parser-feedback intervention: prepared 1 task(s), original IDs [3]; results/parser_feedback_20261212T194050_973870Z/manifest.json. No inference yet.
+
+- [2026-12-12T20:41:07.997089+01:00] Parser-feedback intervention: started official evaluation, feedback_type=detailed, full_steps=True; results/parser_feedback_20261212T194050_973870Z/summary.json.
+
+- [2026-12-12T20:41:08.001332+01:00] Parser-feedback intervention: task 1/1 started: coffee__Mug(d)_FloorPlan7_V1.
+
+- [2026-12-12T20:56:48.077366+01:00] Parser-feedback intervention: 1/1 recorded: FAIL coffee__Mug(d)_FloorPlan7_V1; steps=70; reason=Max_Repeats; invalid responses=3/70.
+
+- [2026-12-12T20:56:48.084558+01:00] Parser-feedback intervention: final state=complete; 1/1 tasks, 0 passed; external file hash changes=[]. Results: results/parser_feedback_20261212T194050_973870Z/summary.json. No training, commit, or publication.
+
+- [2026-12-12T20:59:08+01:00] Parser-feedback-only task-03 rerun finished on first episode attempt (~15m40s): FAIL in 70 decisions, Max_Repeats from eight repeated PUT SinkBasin actions at 63–70, all rejected because SinkBasin was not visible. Invalid responses decreased from prior v1 15/52 to 3/70 in these single episodes; recorded repeated failed-action pairs 14 -> 11. All three parser rejections reached next prompt exactly: GreenSponge at 10 -> valid FIND DishSponge at 11/PICKUP at 12; Bottle at 15 -> successful PICKUP WineBottle at 16; missing Action at 18 -> valid FIND CoffeeMachine at 19. Choices were new model responses, with unchanged failed-attempt accounting and no automatic name mapping.
+- Partial task progress: wine bottle/potato removed from sink; Faucet ON 39, CLEAN Mug 40, Faucet OFF 41, CoffeeMachine ON 60, DRINK Mug 62. Official Drink Coffee goal true, but machine remained on, mug dirty after drinking, and mug unstored. Two existing inventory-guard rejections at 28/44; other failures included invisible destinations/targets, empty-hand PUT, wrong held tool for coffee machine and empty-mug DRINK. Feedback plumbing is verified; full-task success and broader reliability remain unproved. Actions also diverged before first parser error, so one rerun cannot attribute all episode differences to feedback. No wider state/visibility/schema fix was added.
+- Validation: 10 offline tests passed after correcting one expectation about existing incomplete-action parsing. All 70 prompt hashes, responses, state blocks, parser/ordinary error propagation and current/previous image bytes verified. Resolved official failed-directory rename via separate image_reference_resolution.json; original evidence preserved. Initial prompt byte-identical to v1; configuration/start caches/model identity preserved, 16K context verified; only copied Model/model_tester.py and added Model/parser_feedback.py differ from v1 source. External hashes unchanged; isolated placement/defective-container caches changed as permitted. Results: results/parser_feedback_20261212T194050_973870Z/{summary,comparison,validation,parser_feedback_events,decision_analysis}.json. Report: reports/parser_feedback_2026-12-12.md; usage: interventions/README.md. Syntax, documentation links and git diff --check passed. No further evaluation, training, commit or publication.
+
+- [2026-12-12T21:29:52+01:00] Packaged the latest task-03 parser-feedback episode for offline inspection, without rerunning inference. Added scripts/package_task3_review.py; generated results/task3_parser_feedback_review.zip (compressed JPEG previews) and results/task3_parser_feedback_original_images.zip (also byte-identical PNG inputs). Both contain a linked 70-decision HTML timeline, full saved prompts/responses/state/logs, raw plan/results, and experiment evidence. Verified all 70 prompt hashes, input PNG hashes, viewer file/anchor links, ZIP CRCs and archived byte equality. Screenshot deduplication retains 52 unique original images; 139 input-image references. Browser rendering was not tested. Validation: results/task3_parser_feedback_review/package_validation.json. Outcome remains FAIL/70/Max_Repeats; no visibility fix implemented.
+
+- [2026-12-12T21:31:01+01:00] User authorized committing and pushing all work so far. Reviewed all 17 pending project files and fetched origin/master (HEAD matched remote before publication). Grouping source changes into baseline/comparison tooling, state/parser-feedback intervention with tests and reports, and offline review/download tooling with progress history. Generated results, raw screenshots, ZIPs, frozen benchmark copies and local presentations remain ignored. All 10 offline tests passed again; syntax parsed for all nine new Python files, credential-pattern scan found no matches, and git diff --check passed. No new benchmark inference. Publication outcome will be recorded after pushing.
+
+- [2026-12-12T21:31:45+01:00] Created three logical commits for baseline/comparison tooling, state/parser-feedback interventions, and offline review/download tools. First git push via the configured HTTPS origin failed: could not read Username (no HTTPS credentials). Existing SSH authentication to GitHub succeeded for Ali-Pourgheisari; retrying the same fast-forward publication via SSH without changing origin or history. All code/tests/docs are committed; generated experiment artifacts remain local and ignored.
