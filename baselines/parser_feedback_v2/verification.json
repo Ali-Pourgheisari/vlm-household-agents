@@ -1,0 +1,20 @@
+{
+  "verified": true,
+  "checked_berlin": "2026-12-17T16:25:25.971303+01:00",
+  "archive": "/data/5pourghe/vlm-household-agents/results/frozen_baselines/parser_feedback_v2_20261217T162105+0100",
+  "frozen_file_count": 250,
+  "frozen_bytes": 8724088804,
+  "server_version": {
+    "version": "0.40.15"
+  },
+  "model_digest": "8fd9b24e4c1ff55a83f5559d11f50fba97b5412917792157b675a78edd931a74",
+  "context_parameters": "num_ctx                        16384\ntemperature                    1\ntop_k                          20\ntop_p                          0.95",
+  "frozen_runtime_and_model_store_smoke_test": true,
+  "writable_metadata_separate_from_archive": true,
+  "model_loaded": false,
+  "inference_requests": 0,
+  "temporary_server_port": 11436,
+  "offline_tests_passed": 7,
+  "temporary_server_stopped": true,
+  "evidence": "/data/5pourghe/vlm-household-agents/results/frozen_baseline_checks/20261217T162519+0100"
+}

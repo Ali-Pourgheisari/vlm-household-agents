@@ -14,6 +14,8 @@ PROJECT = Path(__file__).resolve().parents[1]
 DEFAULT_BASELINE = PROJECT / 'results/development_baseline_20261203T075704Z'
 DETAIL = PROJECT / 'results/development_detailed_20261203T113535Z'
 STATE_V1_COFFEE = PROJECT / 'results/state_feedback_20261210T130336_062145Z'
+PARSER_V2_COFFEE = PROJECT / 'results/parser_feedback_20261212T194050_973870Z'
+VISIBILITY_V3_COFFEE = PROJECT / 'results/visibility_recovery_20261212T211044_741993Z'
 
 
 def replace_once(text, old, new):
@@ -105,12 +107,16 @@ def patch_sources(snapshot, parser_feedback=False):
     return ''.join(diffs)
 
 
-def prepare(source, task_ids, parser_feedback=False):
+def prepare(source, task_ids, parser_feedback=False, visibility_recovery=False, episode_memory=False):
+    visibility_recovery = visibility_recovery or episode_memory
+    parser_feedback = parser_feedback or visibility_recovery
     source = source.resolve()
     original = json.loads((source/'manifest.json').read_text())
     for rel, expected in original['frozen_sha256'].items():
         assert baseline.digest(source/'frozen_benchmark'/rel) == expected, f'Frozen source drift: {rel}'
     selected = [original['development_tasks'][i-1] for i in task_ids]
+    if episode_memory and any(task['family'] != 'coffee' for task in selected):
+        raise ValueError('The ordered episode-memory profile currently supports coffee tasks only; select a coffee task explicitly')
     for i, task in zip(task_ids, selected):
         plans = list((source/'tasks'/f'{i:02}'/'dataset').rglob('plan.json'))
         assert len(plans) == 1 and baseline.digest(plans[0]) == task['sha256']
@@ -118,11 +124,24 @@ def prepare(source, task_ids, parser_feedback=False):
     prefix = 'parser_feedback' if parser_feedback else 'state_feedback'
     label = 'Parser-feedback intervention' if parser_feedback else 'Verified-state intervention'
     variant = 'verified-state-v1-parser-feedback-v2' if parser_feedback else 'verified-state-v1'
+    if visibility_recovery:
+        prefix, label = 'visibility_recovery', 'Visibility-recovery intervention'
+        variant = 'verified-state-v1-parser-feedback-v2-visibility-recovery-v3'
+    if episode_memory:
+        prefix, label = 'episode_memory', 'Episode-memory intervention'
+        variant = 'verified-state-v1-parser-feedback-v2-visibility-v3-memory-v4'
     bundle = PROJECT/'results'/f'{prefix}_{stamp}'
     bundle.mkdir()
     snapshot = bundle/'frozen_benchmark'
     shutil.copytree(source/'frozen_benchmark', snapshot, symlinks=True)
     (bundle/'intervention.patch').write_text(patch_sources(snapshot, parser_feedback=parser_feedback))
+    if visibility_recovery:
+        sys.path.insert(0, str(PROJECT))
+        from interventions.visibility_patch import patch_visibility_sources
+        (bundle/'visibility_recovery.patch').write_text(patch_visibility_sources(snapshot, replace_once))
+    if episode_memory:
+        from interventions.memory_patch import patch_memory_sources
+        (bundle/'episode_memory.patch').write_text(patch_memory_sources(snapshot, replace_once))
     config = dict(original['baseline_config'], feedback_type='detailed')
     manifest = dict(original, created_berlin=baseline.now(), baseline_config=config,
                     progress_label=label, development_tasks=selected,
@@ -133,15 +152,31 @@ def prepare(source, task_ids, parser_feedback=False):
                                for p in snapshot.rglob('*')
                                if p.is_file() and '.venv' not in p.parts and '__pycache__' not in p.parts}
     if parser_feedback:
-        prior = json.loads((STATE_V1_COFFEE/'manifest.json').read_text())
+        paired = PARSER_V2_COFFEE if visibility_recovery else STATE_V1_COFFEE
+        prior = json.loads((paired/'manifest.json').read_text())
         assert prior['baseline_config'] == config, 'Configuration differs from the v1 arm'
         before = prior['frozen_sha256']
         after = manifest['frozen_sha256']
         changed = sorted(k for k in before.keys() | after.keys() if before.get(k) != after.get(k))
-        assert changed == ['AsgardBench/Model/model_tester.py', 'AsgardBench/Model/parser_feedback.py'], changed
+        expected = ['AsgardBench/Model/model_tester.py', 'AsgardBench/Model/parser_feedback.py']
+        if visibility_recovery:
+            expected = ['AsgardBench/Model/model_tester.py', 'AsgardBench/Model/visibility_recovery.py', 'AsgardBench/player.py']
+        if episode_memory:
+            expected = ['AsgardBench/Model/episode_memory.py', 'AsgardBench/Model/model_tester.py',
+                        'AsgardBench/Model/visibility_recovery.py', 'AsgardBench/player.py', 'AsgardBench/scenario.py']
+        assert changed == expected, changed
         manifest['paired_state_feedback'] = str(STATE_V1_COFFEE)
-        manifest['source_differences_from_v1'] = changed
-        manifest['change_from_v1'] = 'Preserve parser rejection in existing step error and next-decision feedback only'
+        if visibility_recovery:
+            manifest.update(paired_parser_feedback=str(paired), source_differences_from_v2=changed,
+                change_from_v2='One counted controller FIND of the rejected instance after each interaction visibility error; no implicit interaction retry',
+                recovery_limits='One FIND per visibility rejection; no recursive FIND recovery; unchanged official step/failure/repeat limits')
+        else:
+            manifest['source_differences_from_v1'] = changed
+            manifest['change_from_v1'] = 'Preserve parser rejection in existing step error and next-decision feedback only'
+    if episode_memory:
+        manifest.update(paired_visibility_recovery=str(VISIBILITY_V3_COFFEE),
+            memory_scope='Episode-scoped visible/held instance records and confirmed placements; reusable FIND viewpoints with revalidation; coffee-specific ordered progress profile; privileged official final-goal feedback',
+            completion_policy='Original evaluator conditions plus verified coffee/drink/post-drink-clean evidence; original action budgets retained')
     baseline.save(bundle/'manifest.json', manifest)
     shutil.copy2(__file__, bundle/'run_state_feedback.py')
     shutil.copy2(baseline.__file__, bundle/'run_development_baseline.py')
@@ -165,6 +200,12 @@ def compare(bundle):
     if manifest.get('paired_state_feedback'):
         prior = Path(manifest['paired_state_feedback'])
         previous['verified_state_v1'] = {r['task_name']:r for r in json.loads((prior/'summary.json').read_text())['tasks']}
+    if manifest.get('paired_parser_feedback'):
+        prior = Path(manifest['paired_parser_feedback'])
+        previous['parser_feedback_v2'] = {r['task_name']:r for r in json.loads((prior/'summary.json').read_text())['tasks']}
+    if manifest.get('paired_visibility_recovery'):
+        prior = Path(manifest['paired_visibility_recovery'])
+        previous['visibility_recovery_v3'] = {r['task_name']:r for r in json.loads((prior/'summary.json').read_text())['tasks']}
     rows = []
     for result in summary['tasks']:
         task_root = bundle/'tasks'/f'{len(rows)+1:02}'
@@ -173,6 +214,10 @@ def compare(bundle):
         row = dict(result, inventory_guard_rejections=sum('[INVENTORY GUARD]' in s.get('log','') for s in data['steps']))
         if manifest.get('paired_state_feedback'):
             row['specific_parser_feedback_count'] = sum('[PARSER FEEDBACK]' in s.get('log','') for s in data['steps'])
+        if manifest.get('paired_parser_feedback'):
+            recovery_steps = [s for s in data['steps'] if '[VISIBILITY RECOVERY]' in s.get('log', '')]
+            row['controller_recovery_actions'] = len(recovery_steps)
+            row['model_decisions'] = len(data['steps']) - len(recovery_steps)
         row['previous'] = {label: arm[result['task_name']] for label,arm in previous.items() if result['task_name'] in arm}
         rows.append(row)
     baseline.save(bundle/'comparison.json', {'intervention':manifest['intervention'], 'complete':summary.get('complete',False),
@@ -184,18 +229,21 @@ def main():
     parser.add_argument('--baseline', type=Path, default=DEFAULT_BASELINE)
     parser.add_argument('--tasks', nargs='+', type=int, default=[1], help='Original development task IDs (1-14)')
     parser.add_argument('--parser-feedback', action='store_true', help='Preserve exact parser errors; opt-in feedback-only change from v1')
+    parser.add_argument('--visibility-recovery', action='store_true', help='Includes parser feedback; use a counted controller FIND after an interaction visibility rejection')
+    parser.add_argument('--episode-memory', action='store_true', help='Includes visibility recovery; observed locations/viewpoints and verified ordered coffee-task progress')
     parser.add_argument('--run', action='store_true', help='Run prepared pilot; default only prepares the isolated arm')
     parser.add_argument('--run-bundle', type=Path, help='Run an already prepared bundle once')
     args = parser.parse_args()
     if args.run_bundle:
-        if args.parser_feedback:
-            parser.error('--parser-feedback is set when preparing a bundle; run-bundle uses its frozen variant')
+        if args.parser_feedback or args.visibility_recovery or args.episode_memory:
+            parser.error('Variant flags are set when preparing a bundle; run-bundle uses its frozen variant')
         bundle = args.run_bundle.resolve()
         assert not args.run, 'Use either --run-bundle or --run'
     else:
         if len(set(args.tasks)) != len(args.tasks) or any(t<1 or t>14 for t in args.tasks):
             parser.error('Task IDs must be unique and between 1 and 14')
-        bundle = prepare(args.baseline, args.tasks, parser_feedback=args.parser_feedback)
+        bundle = prepare(args.baseline, args.tasks, parser_feedback=args.parser_feedback,
+                         visibility_recovery=args.visibility_recovery, episode_memory=args.episode_memory)
         if not args.run:
             return 0
     from run_detailed_feedback import verify_hashes, verify_server

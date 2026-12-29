@@ -108,6 +108,8 @@ Read the decision and resumption guidance there before explicitly reusing it.
 ## Evidence and project history
 
 - [progress.md](progress.md): dated experiments, failures, fixes, and decisions.
+- [Frozen reference baselines](baselines/README.md): pinned model and agent versions
+  for controlled comparisons.
 - [Official Qwen sanity report](reports/official_sanity_qwen_2026-11-12.md):
   completed 2/2 baseline after correcting context allocation.
 - [Historical custom evaluation](reports/goal_generalization_2026-11-12.md):

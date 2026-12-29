@@ -1,0 +1,24 @@
+{
+  "artifact_root": "/data/5pourghe/vlm-household-agents/results/frozen_baselines/parser_feedback_v2_20261217T162105+0100",
+  "config": {
+    "feedback_type": "detailed",
+    "full_steps": true,
+    "git_commit": "4d38d380362d767893611fc160dc78665d1356b8",
+    "hand_transparency": 60,
+    "include_common_sense": false,
+    "max_completion_tokens": 8192,
+    "model": "qwen3-vl:8b-instruct-sanity-ctx16k",
+    "previous_image": "color",
+    "prompt_version": "v2",
+    "temperature": 0.0,
+    "test_name": "magt_benchmark",
+    "text_only": false,
+    "use_memory": true
+  },
+  "frozen_bytes": 8724088804,
+  "frozen_files": 250,
+  "manifest_sha256": "a0d9c7bd91dfb620403ad90e7f2e21cb12339dfcbd62743feedf30426b092897",
+  "model_digest": "8fd9b24e4c1ff55a83f5559d11f50fba97b5412917792157b675a78edd931a74",
+  "name": "parser_feedback_v2",
+  "source_variant": "/data/5pourghe/vlm-household-agents/results/parser_feedback_20261212T194050_973870Z"
+}
