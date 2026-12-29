@@ -1,5 +1,27 @@
 # Project working instructions
 
+## Background follow-up
+
+- The user requested on 2026-12-24 that every background job have a scheduled
+  follow-up and advance to its next already authorized step after success.
+- The cloud scheduled task cannot access this server's /data directory. Use
+  the server-local user cron entry (every 15 minutes) and
+  `python3 -B scripts/check_background_progress.py --track /absolute/job/path`
+  for project jobs. Verify `crontab -l` contains the background follow-up entry
+  after a new long-running launch; do not overwrite unrelated cron entries.
+- Existing supervisors advance their stages directly. Follow-ups must check
+  results, prerequisites and process state before launching any missing next
+  step, prevent duplicate workers, and keep subsequent background jobs tracked.
+- Preserve failed attempts. Repair authorized implementation/setup problems;
+  report genuine failed prerequisites without changing tasks/seeds, weakening
+  gates, retrying outcomes for a better result or starting unapproved experiments.
+- Record meaningful progress/blockers in progress.md and report them to the user.
+  Avoid model calls and routine notifications for unchanged running jobs.
+- CLI continuation can be refused while the IDE owns the chat's active writer.
+  Keep that event queued for a later scheduled check, preserve the error, and
+  distinguish successful status checks from successful agent continuation.
+  Do not bypass thread ownership or claim a continuation that never ran.
+
 ## Progress log
 
 - Read `progress.md` before starting project work.

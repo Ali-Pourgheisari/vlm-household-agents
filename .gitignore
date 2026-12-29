@@ -33,3 +33,6 @@ logs/
 *.log
 *.jsonl
 presentations/
+
+# Local background checker lock
+/check.lock
