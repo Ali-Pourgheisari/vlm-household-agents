@@ -110,6 +110,8 @@ Read the decision and resumption guidance there before explicitly reusing it.
 - [progress.md](progress.md): dated experiments, failures, fixes, and decisions.
 - [Frozen reference baselines](baselines/README.md): pinned model and agent versions
   for controlled comparisons.
+- [Coffee experiments](reports/coffee_milestones.md) cover Qwen adapter training,
+  replay verification, evaluation and the local test fixtures.
 - [Official Qwen sanity report](reports/official_sanity_qwen_2026-11-12.md):
   completed 2/2 baseline after correcting context allocation.
 - [Historical custom evaluation](reports/goal_generalization_2026-11-12.md):
@@ -118,8 +120,9 @@ Read the decision and resumption guidance there before explicitly reusing it.
 The interactive replay is a separate viewer of recorded evidence, located at
 `/data/5pourghe/sites/household-agent-replay/`. It neither runs nor chooses an
 agent. Existing reports, evidence bundles, and replay assets remain preserved.
-Generated results and screenshots are ignored by Git. No model training is
-performed by this repository.
+The benchmark launcher performs inference only. Separate coffee experiments
+train Qwen language adapters with QLoRA. Git excludes generated results,
+screenshots, datasets and model weights.
 
 ## Credits
 
