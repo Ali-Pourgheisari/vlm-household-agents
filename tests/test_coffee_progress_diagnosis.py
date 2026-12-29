@@ -60,6 +60,16 @@ class ProgressDiagnosis(unittest.TestCase):
             self.assertNotEqual(row['truthful'],row['contrary'])
         self.assertFalse(result['task_success_measured'])
 
+    def test_report_counts_full_actions_and_both_image_directions(self):
+        plan, results = self.fixture()
+        plan['cases'][0]['episode'] = 'example'
+        result = diag.summarize(plan, results)
+        result['choices'][0]['truthful'] = result['choices'][0]['contrary']
+        result['swaps'][0]['after_text_before_images'] = 'Action: FIND Cabinet'
+        report = '\n'.join(diag.result_lines(plan, result))
+        self.assertIn('same exact action in 1/4 comparisons', report)
+        self.assertIn('changed the action in 1/4 comparisons', report)
+
     def test_missing_or_unreproduced_predictions_never_accepted(self):
         plan,results = self.fixture()
         for bad in (results[:-1],results[::-1],results+results[:1]):

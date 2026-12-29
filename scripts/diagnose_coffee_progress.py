@@ -318,7 +318,8 @@ def description(root, status, plan, evidence):
              'The original task asks the agent to drink coffee, then wash and store the mug. '
              'After a dirty-mug rejection the agent also has to wash **before** brewing. '
              'The last six actions can look the same in both situations.', '',
-             'The prompt and both frames matched the recorded inference requests at all 903 decisions. '
+             'The prompts and ordered images matched all 903 recorded inference requests. '
+             'The first decision in each of the 18 runs used one image. Later decisions used two. '
              'All 885 prompts after the first step carried the correct action and outcome sequence. '
              'Their memory and proposed plan fields were empty. The interface generates a single action. '
              'The verified state shows the held object and hand availability but no coffee completion field. '
@@ -413,6 +414,16 @@ def result_lines(plan, result):
         text = ' | '.join(row[k].removeprefix('Action: ') for k in (
             'before_text_before_images','before_text_after_images','after_text_before_images','after_text_after_images'))
         lines.append(f"| {row['kitchen']} | {NAMES[row['arm']]} | {text} |")
+    same_cue = sum(row['truthful'] == row['contrary'] for row in result['choices'])
+    changed_images = sum(
+        row[f'{phase}_text_before_images'] != row[f'{phase}_text_after_images']
+        for row in result['swaps'] for phase in ('before', 'after')
+    )
+    lines.extend(['', '### Sensitivity to the controls', '',
+                  f"Opposite drink-status values produced the same exact action in "
+                  f"{same_cue}/{len(result['choices'])} comparisons. Exchanging the frames "
+                  f"while keeping the text fixed changed the action in "
+                  f"{changed_images}/{2 * len(result['swaps'])} comparisons."])
     return lines
 
 

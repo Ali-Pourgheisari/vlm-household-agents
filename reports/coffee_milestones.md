@@ -22,6 +22,8 @@ Each row compares versions within one study. The five-task study used an earlier
 2. The [scripted teacher](coffee_teacher_export_repair_2026-12-18.md) supplied action labels. [Learner takeovers](coffee_learner_takeover_v3_2026-12-23.md) added examples of how to recover from student mistakes. Independent replays checked the recordings.
 3. The [latest collection](coffee_compound_cabinet_repair_2026-12-28.md) added 100 verified teacher actions from four recoveries. The final training set contained 700 examples. Scripted mistakes appeared only in the input history.
 
+The [saved-input diagnosis](coffee_progress_diagnosis_2026-12-29.md) tested whether stating the drink status or exchanging the images changed the next action. Both adapters still chose storage on the critical Kitchen 28 input.
+
 For failure analysis, see the [policy diagnosis](coffee_policy_diagnosis_2026-12-26.md), [action feedback audit](coffee_action_feedback_2026-12-27.md) and [history comparison](coffee_history_case_2026-12-28.md). The [progress log](../progress.md) records failed attempts and subsequent repairs.
 
 ## What a checkout contains
