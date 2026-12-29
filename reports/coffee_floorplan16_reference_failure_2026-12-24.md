@@ -1,0 +1,13 @@
+# Held-out FloorPlan16 reference failure
+
+Reviewed 2026-12-24T16:27:54+01:00. The approved rollout stopped at 16:20:04 Berlin before loader validation, the nine-task startup preflight, smoke training, full optimization, or student evaluation. The coordinator completed automatic rollback at 16:20:11. Both supervisor PIDs have exited.
+
+The separate corrected FloorPlan9 kitchen proof passed all twelve checks and all three integrity categories. Its evidence remains preserved; that success does not establish a model improvement.
+
+The next fixed native reference, heldout_prefilled_16 (FloorPlan16), consumed the prefilled coffee successfully (one audited drink event; Drink Coffee goal true). Washing then required clearing a WineBottle from SinkBasin. The scripted plan temporarily put the mug in CoffeeMachine, picked up WineBottle, and attempted Put WineBottle in Sink. The simulator rejected that action: `[Sink_4c546307] This target object is NOT a receptacle!` Generation marked task_failed true; mug cleaning and storage goals failed. The reference acceptance gate correctly stopped despite the generation subprocess exiting zero.
+
+This failure occurred in the scripted native teacher/planner, before any Qwen call in this rollout. The observed blocker is an invalid destination chosen while clearing the basin. Why that destination passed the planner's selection checks remains to be investigated. Recommended next work: inspect placement target selection and distinguish decorative Sink from a usable SinkBasin; choose another legal, nonblocked receptacle using actual simulator affordances. This is a proposed repair, not an implemented or validated change. Preserve this failed fixed case; do not substitute a different task or weaken the acceptance gate.
+
+Independent rollback verification compared every existing tracked file against its before_sha256 and checked that all newly introduced files were absent: all seven passed. No rollback conflicts; the current/default model was unchanged; no new optimizer updates occurred. The approved bounded-start integration is no longer enabled in live source; its exact code, proof, and failed outcome are archived under the rollout root. Both terminal jobs were reviewed and acknowledged in the real server-local follow-up store to prevent duplicate continuations.
+
+Evidence: `/data/5pourghe/vlm-household-agents/results/coffee_bounded_start_rollout_20261224T161543+0100`; native `training/heldout_references/heldout_prefilled_16/generate/audit.json`, `dataset/*/plan.json`, `steps.txt`, and `log.txt`; outer `rollback_result.json` and `rollback_manifest.json`.

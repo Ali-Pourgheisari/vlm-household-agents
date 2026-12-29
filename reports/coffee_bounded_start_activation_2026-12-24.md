@@ -1,0 +1,20 @@
+# Approved bounded start comparison — 2026-12-24T16:18:50+01:00
+
+The user approved this opt-in comparison and requested rollback if it breaks anything or worsens results. The completed kitchen proof passes all12 checks and all3 integrity categories. It independently re-attests unchanged full native/repair/replay success and native budget63, then uses two fresh ordinary High-quality starts. Exact reported metadata/agent pose/task goals match; initial PNGs are bounded rather than exact: maximum channel difference2/255, mean0.183462/255. Original failed byte-exact proof remains unchanged and failed.
+
+The active checker is scripts/coffee_start_matching.py. Full recorded physical state remains exact except request/elapsed clocks and unique content-ID ordering. Bounding boxes, temperatures, unknown fields, camera and object/agent transforms have no numeric tolerance. Original1024RGB images are not resized, filtered, quantized or replaced. Fixed limits are2/255 maximum and0.25/255 mean channel difference. Default unconfigured evaluations retain strict PNG/pose matching. Opt-in reports distinguish exact and bounded matches; this is approximate visual matching, not identical model inputs.
+
+The official evaluator captures actual Player.start image/metadata and checks the capture image SHA against the original first model-step image. Student prompts/actions, checkpoint, datasets and training recipe remain unchanged. The pipeline adds all9fixed startup pairs before loader/optimization, then checks starts again in the actual model comparison. Any failed start/stage or unsuccessful candidate improvement/retention rule triggers the outer source rollback and keeps the current/default model. No global model promotion is performed.
+
+Exact pre-edit backups and enabled-file hashes live at /data/5pourghe/vlm-household-agents/results/coffee_bounded_start_rollout_20261224T161543+0100/rollback_manifest.json; active source and tests are preserved under enabled_files. Rollback restores only files whose enabled hashes still match; later user edits are preserved as explicit conflicts. All failed jobs, traces and candidate artifacts remain available. No adaptive bounds or outcome-selected retries.
+
+Two packaging issues occurred: missing scheduler snapshot dependency, then the scheduler's PROJECT path changing when imported from a frozen source directory. Both actually triggered complete automatic rollback with0conflicts,0training/model updates. The first failed before a proof existed; the second left a model-free frozen proof to finish, which passed and was reused unchanged. The corrected coordinator uses the existing real workspace scheduler CLI, records the child before registration, tests isolated imports before launching, and is now tracked in the actual cron store. Misplaced self-generated tracker copies from earlier direct calls were archived and their reviewed jobs migrated/acknowledged. Cron remains every15minutes; deterministic stage chaining does not depend on chat continuation. The previously documented IDE writer-lock notification limitation remains.
+
+Validation: initial11comparison/integration/rollback checks and51existing focused checks passed. After packaging fixes,9current focused checks include fixed-threshold negative cases and real-CLI registration regression tests; frozen bootstrap import check passes. The original two automatic rollback events provide actual restoration evidence. Syntax and whitespace checks passed.
+
+Current coordinator state: running/training_and_evaluation; training child: running/freezing_dataset; training_started=False. Collection remains7recoveries/180teacher targets, with the fixed540-example mix. This is not a student improvement or completed nine-task evaluation result.
+
+Live supervisor report: reports/coffee_bounded_start_supervisor_2026-12-24.md.
+Live training report: reports/coffee_bounded_start_rollout_2026-12-24.md.
+Artifacts: /data/5pourghe/vlm-household-agents/results/coffee_bounded_start_rollout_20261224T161543+0100.
+Passed kitchen proof: /data/5pourghe/vlm-household-agents/results/coffee_bounded_start_rollout_20261224T161312+0100/proof.
